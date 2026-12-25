@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>চিঠিপত্র</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mina:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=6" />
+</head>
+<body>
+  <main class="page-shell">
+    <header class="archive-header">
+      <div class="emblem" aria-hidden="true">✉</div>
+      <p class="eyebrow">THE EPISTOLARY ARCHIVE</p>
+      <h1 class="main-title">মৃগাক্ষীর কাছে</h1>
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+      <p class="subtitle">
+        ইমেইলে পাঠানো পাসওয়ার্ডটি ব্যবহার করলে চিঠিটি পেয়ে যাবেন।<br />
+        চিঠি পড়তে না চাইলে, চিঠির ভয়েসওভার শুনতে পারেন।<br />
+        আপনি চিঠি পড়লে খুশি হব ৷
+      </p>
+    </header>
+
+    <section class="card selector-card" aria-label="চিঠি নির্বাচন">
+      <div class="letter-selector">
+        <label for="letter-select" class="selector-label">আপনার চিঠি</label>
+        <div class="select-wrap">
+          <select id="letter-select" class="letter-dropdown" aria-label="চিঠি নির্বাচন করুন">
+            <option value="01">Letter 01</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card envelope-card" aria-label="খাম ও চিঠির পাতা">
+      <!-- কাগজের টেক্সচারের ফিল্টার (দেখা যায় না) -->
+      <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="stain" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.014 0.02" numOctaves="3" seed="7" />
+            <feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .38  0 0 0 0 .18  1.6 0 0 0 -.55" />
+          </filter>
+          <filter id="grain" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" />
+            <feColorMatrix type="matrix" values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  .9 0 0 0 -.38" />
+          </filter>
+          <filter id="wc" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="11" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" />
+            <feGaussianBlur stdDeviation="0.3" />
+          </filter>
+        </defs>
+      </svg>
+
+      <div class="envelope-visual" id="envelope-visual">
+        <div class="envelope-scene" id="envelope-scene">
+
+          <!-- খামের পেছন ও তিন পাশের ভাঁজ -->
+          <svg class="env-body" viewBox="0 0 340 270" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="bBase" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#eedcb7" /><stop offset="1" stop-color="#e2c99c" />
+              </linearGradient>
+              <linearGradient id="bBottom" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e6d0a6" /><stop offset=".35" stop-color="#f3e4c6" /><stop offset="1" stop-color="#efdcb9" />
+              </linearGradient>
+              <radialGradient id="bVig" cx=".5" cy=".5" r=".75">
+                <stop offset=".6" stop-color="#8b5f2c" stop-opacity="0" /><stop offset="1" stop-color="#8b5f2c" stop-opacity=".22" />
+              </radialGradient>
+            </defs>
+            <rect width="340" height="270" fill="url(#bBase)" />
+            <polygon points="0,0 170,130 0,270" fill="#e8d2a8" />
+            <polygon points="340,0 170,130 340,270" fill="#ebd6ae" />
+            <polygon points="0,270 170,130 340,270" fill="url(#bBottom)" />
+            <g fill="none" stroke-linecap="round">
+              <path d="M0 270 L170 130 L340 270" stroke="#fff6df" stroke-opacity=".7" stroke-width="1.6" transform="translate(0 1.4)" />
+              <path d="M0 270 L170 130 L340 270" stroke="#a37d46" stroke-opacity=".5" stroke-width="1" />
+              <path d="M0 0 L170 130 L340 0" stroke="#a37d46" stroke-opacity=".35" stroke-width="1" />
+            </g>
+            <rect width="340" height="270" filter="url(#stain)" opacity=".28" />
+            <rect width="340" height="270" filter="url(#grain)" opacity=".35" />
+            <rect width="340" height="270" fill="url(#bVig)" />
+            <rect x=".6" y=".6" width="338.8" height="268.8" fill="none" stroke="#8d6a38" stroke-opacity=".5" />
+          </svg>
+
+          <!-- B: ধন্যবাদ বার্তা (চিঠি খুললে দেখা যায়) -->
+          <p class="greet-note">চিঠি পড়ার জন্য<br /><em>ধন্যবাদ ও কৃতজ্ঞতা</em><br />জানবেন।</p>
+
+          <!-- খামের নিচের মাঝখানে সই (খুললে ফুটে ওঠে) -->
+          <div class="env-signoff">
+            <p class="signoff-thanks">ধন্যবাদ ও কৃতজ্ঞতায়</p>
+            <p class="signoff-name">আপনার অপরিচিত যুবক</p>
+          </div>
+
+          <!-- ডাকটিকিট -->
+          <div class="envelope-stamp">
+            <small>BD POST</small>
+            <span>POST</span>
+            <strong>01</strong>
+          </div>
+
+          <!-- প্রেরক ও প্রাপক -->
+          <div class="envelope-addresses" id="envelope-addresses">
+            <div class="sender-box" aria-label="প্রেরকের ঠিকানা">
+              <p class="address-heading">প্রেরক,</p>
+              <p class="sender-lines">Stranger,<br />Rangpur</p>
+            </div>
+
+            <div class="recipient-box" aria-label="প্রাপকের ঠিকানা">
+              <p class="address-heading">প্রাপক,</p>
+              <p class="recipient-script">
+                আইরিন লাবণ্য,<br />
+                ইংরেজি ভাষা ও সাহিত্য,<br />
+                বেগম রোকেয়া বিশ্ববিদ্যালয়,রংপুর<br />
+                সেশনঃ২০২২-২৩<br />
+                রংপুর-৫৪০৪
+              </p>
+            </div>
+          </div>
+
+          <!-- উপরের ফ্ল্যাপ: সামনে ফুলের ডালসহ, পেছনে ভেতরের আস্তর -->
+          <div class="flap" aria-hidden="true">
+            <div class="flap-face flap-front">
+              <svg viewBox="0 0 340 130" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="fGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f7ebd0" /><stop offset="1" stop-color="#ebd7ae" />
+                  </linearGradient>
+                  <clipPath id="triF"><polygon points="0,0 340,0 170,130" /></clipPath>
+                </defs>
+                <polygon points="0,0 340,0 170,130" fill="url(#fGrad)" />
+                <g clip-path="url(#triF)">
+                  <rect width="340" height="130" filter="url(#stain)" opacity=".26" />
+                  <rect width="340" height="130" filter="url(#grain)" opacity=".3" />
+                </g>
+                <polygon points="1,0 339,0 170,128.5" fill="none" stroke="#9a7440" stroke-opacity=".6" stroke-width="1.1" stroke-linejoin="round" />
+                <polyline points="6,3 170,121" fill="none" stroke="#fff8e6" stroke-opacity=".55" stroke-width="1" />
+
+                <!-- হলুদ ফুলের ডাল -->
+                <g filter="url(#wc)">
+                  <g fill="none" stroke-linecap="round">
+                    <path d="M171 121 C178 94 194 66 226 28" stroke="#837548" stroke-width="1.5" />
+                    <path d="M199 67 C205 56 210 48 216 40" stroke="#8a7c4d" stroke-width="1" />
+                    <path d="M212 48 C222 44 230 42 238 38" stroke="#8a7c4d" stroke-width=".9" />
+                    <path d="M205 58 C214 55 224 52 231 47" stroke="#8a7c4d" stroke-width=".8" />
+                    <path d="M222 33 C222 28 220 24 218 21" stroke="#8a7c4d" stroke-width=".8" />
+                    <path d="M228 29 C236 29 241 29 245 30" stroke="#8a7c4d" stroke-width=".8" />
+                  </g>
+                  <g fill="#86985a">
+                    <ellipse cx="186" cy="92" rx="10" ry="3.4" transform="rotate(-52 186 92)" />
+                    <ellipse cx="196" cy="74" rx="9" ry="3.1" transform="rotate(-63 196 74)" fill="#7b8f50" />
+                    <ellipse cx="182" cy="104" rx="8" ry="2.8" transform="rotate(24 182 104)" fill="#94a566" opacity=".85" />
+                  </g>
+                  <g fill="#dcb351">
+                    <circle cx="226" cy="27" r="3.6" /><circle cx="219" cy="34" r="3.2" fill="#e4c46f" />
+                    <circle cx="232" cy="35" r="3.4" /><circle cx="214" cy="42" r="3.5" fill="#cfa447" />
+                    <circle cx="238" cy="38" r="3.1" fill="#e4c46f" /><circle cx="224" cy="44" r="3.3" />
+                    <circle cx="208" cy="52" r="3.2" fill="#e4c46f" /><circle cx="231" cy="47" r="3.3" fill="#cfa447" />
+                    <circle cx="218" cy="21" r="2.8" /><circle cx="245" cy="30" r="2.9" fill="#e4c46f" />
+                    <circle cx="203" cy="61" r="2.9" /><circle cx="227" cy="54" r="2.7" fill="#cfa447" />
+                    <circle cx="212" cy="33" r="2.6" fill="#e4c46f" /><circle cx="241" cy="43" r="2.5" />
+                  </g>
+                  <g fill="#a67a24" opacity=".85">
+                    <circle cx="226" cy="27" r=".9" /><circle cx="232" cy="35" r=".9" /><circle cx="214" cy="42" r=".9" />
+                    <circle cx="224" cy="44" r=".9" /><circle cx="231" cy="47" r=".9" /><circle cx="219" cy="34" r=".8" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="flap-face flap-back">
+              <svg viewBox="0 0 340 130" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="lGrad" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0" stop-color="#cfae7e" /><stop offset="1" stop-color="#e4cba2" />
+                  </linearGradient>
+                  <clipPath id="triB"><polygon points="0,130 340,130 170,0" /></clipPath>
+                </defs>
+                <polygon points="0,130 340,130 170,0" fill="url(#lGrad)" />
+                <g clip-path="url(#triB)">
+                  <rect width="340" height="130" filter="url(#stain)" opacity=".3" />
+                </g>
+                <polygon points="1,129 339,129 170,2" fill="none" stroke="#8d6a38" stroke-opacity=".5" stroke-width="1" />
+              </svg>
+              <!-- A: স্বাগত নাম (এখানে নাম বদলানো যায়) -->
+              <div class="greet-name">
+                <p class="greet-name-text">মিজ লাবণ্য</p>
+                <p class="greet-orn" aria-hidden="true"><i></i><b>✦</b><i></i></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- মোমের সিল: দুই টুকরো, মাঝখানে ডাক বিভাগের ছাপ -->
+          <div class="wax-seal" id="wax-seal" aria-hidden="true">
+            <span class="seal-half seal-left"><span class="wax-disc"><img src="./bd-post-emblem.png" alt="" /></span></span>
+            <span class="seal-half seal-right"><span class="wax-disc"><img src="./bd-post-emblem.png" alt="" /></span></span>
+          </div>
+        </div>
+
+        <!-- পাসওয়ার্ড দিলে খামের ভেতর থেকে বেরিয়ে আসা চিঠি -->
+        <div class="inside-letter hidden" id="inside-letter" aria-label="খামের ভেতরের চিঠি">
+          <div class="inside-top">
+            <div>
+              <p class="dispatch-meta">UNSEALED INSIDE ENVELOPE</p>
+              <h2 id="letter-title" class="letter-title">চিঠি</h2>
+            </div>
+            <button type="button" id="reseal-btn" class="reseal-btn">আবার সিল করুন</button>
+          </div>
+
+          <div id="letter-body" class="letter-body"></div>
+
+          <div id="audio-block" class="media-block hidden">
+            <h3 class="media-heading">ভয়েসওভার / অডিও</h3>
+            <audio
+              id="letter-audio"
+              class="letter-audio"
+              controls
+              preload="metadata"
+              controlsList="nodownload noplaybackrate"
+              disablePictureInPicture
+            ></audio>
+            <p id="audio-hint" class="audio-hint hidden"></p>
+          </div>
+
+          <div id="photo-block" class="media-block hidden">
+            <h3 class="media-heading">চিঠির আলোকচিত্র</h3>
+            <div id="photo-frame" class="protected-media">
+              <canvas id="letter-canvas" aria-label="চিঠির আলোকচিত্র"></canvas>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="card auth-card" id="auth-section" aria-label="পাসওয়ার্ড যাচাই">
+      <div class="auth-header">
+        <label for="passphrase-input" class="auth-title">চিঠির পাসওয়ার্ড</label>
+        <span id="active-letter-label" class="letter-badge">(Letter 01)</span>
+      </div>
+
+      <div class="input-row">
+        <input
+          type="password"
+          id="passphrase-input"
+          class="passphrase-input"
+          placeholder="চিঠির পাসওয়ার্ড লিখুন..."
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+        />
+        <button type="button" id="toggle-password-btn" class="secondary-btn">দেখান</button>
+      </div>
+
+      <button type="button" id="unlock-btn" class="primary-btn">চিঠি পড়ুন</button>
+      <p id="status-msg" class="status-msg" role="status" aria-live="polite"></p>
+    </section>
+    <footer class="page-footer">যত্নে লেখা, সিল করে রাখা <span>♥</span><br /><small>ব্যক্তিগত পেজ · বাংলাদেশ ডাক বিভাগের সাথে সম্পর্কিত নয়</small></footer>
+  </main>
+
+  <script src="./app.js?v=6"></script>
+  <script>
+    /* শুধু অ্যানিমেশন: app.js-এর অবস্থা বদল লক্ষ্য করে */
+    (() => {
+      const envelope = document.getElementById("envelope-visual");
+      const seal = document.getElementById("wax-seal");
+      const status = document.getElementById("status-msg");
+      let wasOpen = false;
+
+      const replay = (name) => {
+        envelope.classList.remove("just-sealed", "wrong-key");
+        void envelope.offsetWidth;
+        envelope.classList.add(name);
+      };
+
+      const burst = () => {
+        for (let i = 0; i < 14; i += 1) {
+          const bit = document.createElement("span");
+          bit.className = "burst";
+          bit.textContent = i % 2 ? "♥" : "✦";
+          const angle = (Math.PI * 2 * i) / 14;
+          const reach = 70 + (i % 3) * 30;
+          bit.style.setProperty("--x", `${Math.cos(angle) * reach}px`);
+          bit.style.setProperty("--y", `${Math.sin(angle) * reach}px`);
+          bit.addEventListener("animationend", () => bit.remove());
+          seal.parentElement.appendChild(bit);
+        }
+      };
+
+      new MutationObserver(() => {
+        const isOpen = envelope.classList.contains("is-open");
+        if (isOpen === wasOpen) return;
+        wasOpen = isOpen;
+        if (isOpen) {
+          envelope.classList.remove("just-sealed", "wrong-key");
+          burst();
+        } else {
+          replay("just-sealed");
+        }
+      }).observe(envelope, { attributes: true, attributeFilter: ["class"] });
+
+      new MutationObserver(() => {
+        if (status.textContent.startsWith("খোলা ")) replay("wrong-key");
+      }).observe(status, { childList: true });
+    })();
+  </script>
+</body>
+</html>
