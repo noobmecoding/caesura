@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Site editor</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf5ef;--paper:#fff;--ink:#2b2030;--mute:#76697b;--line:#eadfd6;--rose:#c95b7c;--deep:#5a2751}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:90px;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:auto;padding:22px 16px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:2.1rem;color:var(--deep)}
+h2{font-family:"Playfair Display",Georgia,serif;font-size:1.35rem;margin-bottom:4px}
+.lead{color:var(--mute);margin-top:6px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:14px}
+label{display:block;font-size:.82rem;font-weight:700;margin:14px 0 6px}
+.hint{font-size:.78rem;color:var(--mute);font-weight:400}
+input,select,textarea{width:100%;font:inherit;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin-right:8px}
+input[type=file]{padding:10px;background:var(--bg)}
+textarea{resize:vertical;min-height:90px}
+.btn{display:inline-block;margin-top:18px;padding:14px 26px;border:0;border-radius:99px;background:linear-gradient(135deg,#5a2751,#c95b7c);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5}
+.tabs{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.tab.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.row>div:last-child{display:flex;flex:none}.row b{display:block}.row small{color:var(--mute)}
+.mini{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer;margin-left:6px}
+.mini.del{color:#b3261e}
+#msg{position:fixed;left:12px;right:12px;bottom:14px;z-index:30;max-width:560px;margin:auto;padding:14px 18px;border-radius:16px;background:var(--ink);color:#fff;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none}
+#msg.show{opacity:1;transform:none}#msg.bad{background:#b3261e}
+.edit{background:#fff3f6;border:1px solid var(--rose);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Site editor</h1>
+  <p class="lead">Change your website from here. Everything you save shows on your site in 1–2 minutes.</p>
+
+  <div class="card" id="login">
+    <h2>Sign in</h2>
+    <label>Your GitHub username</label><input id="owner" autocapitalize="off" autocomplete="off">
+    <label>Your website name <span class="hint">(the repository, e.g. yourname.github.io)</span></label><input id="repo" autocapitalize="off" autocomplete="off">
+    <label>Your password (token)</label><input id="token" type="password" autocomplete="off">
+    <label style="font-weight:400"><input type="checkbox" id="keep">Remember the password on this phone</label>
+    <button class="btn" id="connect" type="button">Open editor</button>
+  </div>
+
+  <div id="app" hidden>
+    <p class="lead">Signed in as <b id="who"></b> · <a href="#" id="out">sign out</a></p>
+    <nav class="tabs" id="tabs"></nav>
+    <div id="panels"></div>
+  </div>
+</div>
+<div id="msg" role="status"></div>
+<script>
+const $ = s => document.querySelector(s);
+const el = (t, c, x) => { const e = document.createElement(t); if(c) e.className = c; if(x != null && x !== "") e.textContent = x; return e; };
+function say(t, bad){ const m = $("#msg"); m.textContent = t; m.className = "show" + (bad ? " bad" : ""); clearTimeout(say.t); say.t = setTimeout(() => m.className = "", bad ? 10000 : 4500); }
+const today = () => new Date().toISOString().slice(0, 10);
+const blank = () => ({profile: {}, orgs: [], gallery: [], writing: [], books: [], quotes: []});
+let DATA = blank(), editing = null;
+
+/* ---------- GitHub ---------- */
+const KEYS = ["owner", "repo", "token"];
+try{ KEYS.forEach(k => $("#" + k).value = localStorage.getItem("ed_" + k) || ""); $("#keep").checked = !!$("#token").value; }catch(e){}
+function remember(){ try{ KEYS.forEach(k => { if(k !== "token" || $("#keep").checked) localStorage.setItem("ed_" + k, $("#" + k).value.trim()); else localStorage.removeItem("ed_" + k); }); }catch(e){} }
+async function api(path, body){
+  const [o, r, t] = KEYS.map(k => $("#" + k).value.trim());
+  if(!o || !r || !t) throw new Error("Please fill in your username, website name and password.");
+  const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(o)}/${encodeURIComponent(r)}/contents/${path}`, {
+    method: body ? "PUT" : "GET", cache: "no-store",
+    headers: {Authorization: "Bearer " + t, Accept: "application/vnd.github+json"}, body: body && JSON.stringify(body)});
+  if(res.status === 404 && !body) return null;
+  if(res.status === 401) throw new Error("The password (token) is wrong or has expired. Make a new one.");
+  if(!res.ok) throw new Error("GitHub said " + res.status + ". Check the username, website name, and that the token allows Contents: Read and write.");
+  return res.json();
+}
+const toB64 = s => btoa(Array.from(new TextEncoder().encode(s), c => String.fromCharCode(c)).join(""));
+const fromB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, "")), c => c.charCodeAt(0)));
+async function put(path, b64){ const old = await api(path); await api(path, {message: "Update " + path, content: b64, ...(old && {sha: old.sha})}); }
+async function change(fn){
+  const old = await api("data.json");
+  const d = Object.assign(blank(), old ? JSON.parse(fromB64(old.content)) : {});
+  fn(d);
+  await api("data.json", {message: "Update site content", content: toB64(JSON.stringify(d, null, 2)), ...(old && {sha: old.sha})});
+  DATA = d; renderManage(); return d;
+}
+const readB64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(f); });
+async function shrink(file, max){
+  let bmp;
+  try{ bmp = await createImageBitmap(file, {imageOrientation: "from-image"}); }
+  catch(e){ try{ bmp = await createImageBitmap(file); }catch(e2){ throw new Error("I couldn't read that picture. Please use a JPG or PNG photo."); } }
+  const k = Math.min(1, max / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", .84).split(",")[1];
+}
+
+/* ---------- forms ---------- */
+const GROUPS = {
+  gallery: {tab: "Photos", add: "Add a photo", folder: "gallery", img: {field: "image", max: 1600, label: "Photo", req: true},
+    fields: [{n: "title", l: "Title", req: 1}, {n: "details", l: "Details about this photo", t: "textarea"}, {n: "category", l: "Album", hint: "e.g. Campus, Travel, Events", list: "cats"}, {n: "date", l: "Date", t: "date"}]},
+  orgs: {tab: "Journey", add: "Add an organisation", folder: "orgs", img: {field: "logo", max: 300, label: "Logo (optional)"},
+    fields: [{n: "org", l: "Organisation name", req: 1}, {n: "role", l: "Your role", req: 1}, {n: "from", l: "From", t: "month"}, {n: "to", l: "To", t: "month"}, {n: "present", l: "I am still there", t: "checkbox"}, {n: "description", l: "What you do there", t: "textarea"}]},
+  writing: {tab: "Writing", add: "Add a piece of writing",
+    fields: [{n: "title", l: "Title", req: 1}, {n: "type", l: "Kind", t: "select", o: ["Poem", "Essay", "Story", "Thoughts"]}, {n: "date", l: "Date", t: "date"}, {n: "text", l: "Your writing", t: "textarea", rows: 12, req: 1}]},
+  books: {tab: "Books", add: "Add a book",
+    fields: [{n: "title", l: "Book title", req: 1}, {n: "author", l: "Author"}, {n: "status", l: "Status", t: "select", o: ["Reading", "Finished", "Want to read"]}, {n: "rating", l: "Your rating", t: "select", o: ["0", "1", "2", "3", "4", "5"]}, {n: "note", l: "Your thoughts", t: "textarea"}]},
+  quotes: {tab: "Quotes", add: "Add a favourite quote",
+    fields: [{n: "text", l: "Quote", t: "textarea", req: 1}, {n: "author", l: "Who said it"}]}
+};
+const PROFILE = [
+  {n: "name", l: "Your full name", req: 1}, {n: "tagline", l: "One-line tagline"}, {n: "about", l: "About me", t: "textarea", rows: 10, hint: "Leave an empty line between paragraphs."},
+  {n: "university", l: "University"}, {n: "department", l: "Department"}, {n: "year", l: "Year or session"}, {n: "location", l: "Based in (optional)"},
+  {n: "interests", l: "Interests", hint: "Separate with commas"}, {n: "email", l: "Email"}, {n: "facebook", l: "Facebook link"}, {n: "instagram", l: "Instagram link"}, {n: "linkedin", l: "LinkedIn link"}];
+
+const tabs = [["profile", "About me"]].concat(Object.keys(GROUPS).map(k => [k, GROUPS[k].tab]), [["manage", "Edit / Remove"]]);
+function field(pre, f){
+  const w = el("div"), id = pre + "_" + f.n;
+  if(f.t === "checkbox"){ const l = el("label"); l.style.fontWeight = 400; const i = el("input"); i.type = "checkbox"; i.id = id; l.append(i, f.l); w.append(l); return w; }
+  const l = el("label", "", f.l + (f.req ? " *" : "")); if(f.hint) l.append(el("span", "hint", "  " + f.hint)); l.htmlFor = id; w.append(l);
+  let i;
+  if(f.t === "textarea"){ i = el("textarea"); i.rows = f.rows || 4; }
+  else if(f.t === "select"){ i = el("select"); f.o.forEach(o => i.add(new Option(o === "0" ? "No rating" : o, o))); }
+  else { i = el("input"); i.type = f.t || "text"; if(f.list) i.setAttribute("list", f.list); }
+  i.id = id; if(f.req) i.required = true; w.append(i); return w;
+}
+const val = (pre, f) => { const i = $("#" + pre + "_" + f.n); return f.t === "checkbox" ? i.checked : i.value.trim(); };
+
+function panel(key, title){
+  const c = el("div", "card"); c.id = "p-" + key; c.hidden = true; c.append(el("h2", "", title)); $("#panels").append(c); return c;
+}
+function build(){
+  $("#tabs").textContent = ""; $("#panels").textContent = "";
+  tabs.forEach(t => { const b = el("button", "tab", t[1]); b.type = "button"; b.dataset.k = t[0]; b.onclick = () => show(t[0]); $("#tabs").append(b); });
+
+  const pc = panel("profile", "About me"), pf = el("form");
+  PROFILE.forEach(f => pf.append(field("pr", f)));
+  const pl = el("label", "", "Your portrait photo"); pl.append(el("span", "hint", "  shows on the front page")); const pi = el("input"); pi.type = "file"; pi.accept = "image/*"; pi.id = "pr_photo";
+  const pb = el("button", "btn", "Save"); pf.append(pl, pi, pb); pc.append(pf);
+  pf.onsubmit = e => { e.preventDefault(); work(pb, async () => {
+    const p = {}; PROFILE.forEach(f => p[f.n] = val("pr", f)); p.interests = p.interests.split(",").map(s => s.trim()).filter(Boolean);
+    const file = pi.files[0]; if(file){ p.photo = "profile-" + Date.now().toString(36) + ".jpg"; await put(p.photo, await shrink(file, 900)); }
+    await change(d => { d.profile = Object.assign({}, d.profile, p); }); pi.value = "";
+  }); };
+
+  Object.keys(GROUPS).forEach(key => {
+    const g = GROUPS[key], c = panel(key, g.add), f = el("form"); f.id = "f-" + key;
+    c.append(el("div", "edit", "")); c.lastChild.hidden = true;
+    g.fields.forEach(fd => f.append(field(key, fd)));
+    if(g.img){ const l = el("label", "", g.img.label + (g.img.req ? " *" : "")); const i = el("input"); i.type = "file"; i.accept = "image/*"; i.id = key + "_img"; f.append(l, i); }
+    const b = el("button", "btn", "Save"), x = el("button", "btn alt", "Cancel"); x.type = "button"; x.hidden = true; x.style.marginLeft = "8px"; x.onclick = () => stop(key);
+    f.append(b, x); c.append(f);
+    f.onsubmit = e => { e.preventDefault(); work(b, async () => {
+      const ed = editing && editing.key === key ? editing : null, id = ed ? ed.id : String(Date.now()), item = {id};
+      g.fields.forEach(fd => item[fd.n] = val(key, fd));
+      const file = g.img && $("#" + key + "_img").files[0];
+      if(g.img){
+        if(!file && !ed && g.img.req) throw new Error("Please choose a photo first.");
+        if(file){ const path = g.folder + "/" + id + "-" + Date.now().toString(36) + ".jpg"; await put(path, await shrink(file, g.img.max)); item[g.img.field] = path; }
+        else if(ed && ed.old[g.img.field]) item[g.img.field] = ed.old[g.img.field];
+      }
+      await change(d => { const a = d[key], i = ed ? a.findIndex(z => z.id === id) : -1; if(i > -1) a[i] = Object.assign({}, a[i], item); else a.unshift(item); });
+      stop(key);
+    }); };
+  });
+  const mc = panel("manage", "Edit or remove"); mc.append(el("div", "", "")); mc.lastChild.id = "list";
+  const dl = el("datalist"); dl.id = "cats"; document.body.append(dl);
+}
+function resetForm(key){ const f = $("#f-" + key); f.reset(); const g = GROUPS[key]; g.fields.forEach(fd => { if(fd.t === "date") $("#" + key + "_" + fd.n).value = today(); }); }
+function stop(key){ editing = null; resetForm(key); const c = $("#p-" + key); c.firstChild.textContent = GROUPS[key].add; c.children[1].hidden = true; $("#f-" + key + " .btn.alt").hidden = true; }
+function startEdit(key, id){
+  const g = GROUPS[key], item = DATA[key].find(x => x.id === id); if(!item) return;
+  editing = {key, id, old: item}; show(key); resetForm(key);
+  g.fields.forEach(fd => { const i = $("#" + key + "_" + fd.n); if(fd.t === "checkbox") i.checked = !!item[fd.n]; else i.value = item[fd.n] || ""; });
+  const c = $("#p-" + key); c.firstChild.textContent = "Edit"; c.children[1].hidden = false; c.children[1].textContent = "You are editing “" + (item[g.fields[0].n] || "").slice(0, 40) + "”. Choose a new picture only if you want to replace the old one.";
+  $("#f-" + key + " .btn.alt").hidden = false; scrollTo({top: 0, behavior: "smooth"});
+}
+function show(k){ document.querySelectorAll(".card[id^=p-]").forEach(c => c.hidden = c.id !== "p-" + k); document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.k === k)); }
+async function work(btn, job){
+  btn.disabled = true; say("Saving… please wait");
+  try{ await job(); remember(); say("Saved ✓  It will show on your site in 1–2 minutes."); }
+  catch(e){ say(e.message || String(e), 1); }
+  btn.disabled = false;
+}
+const label = (key, x) => key === "orgs" ? x.org + " · " + x.role : key === "quotes" ? x.text.slice(0, 60) : x.title;
+function renderManage(){
+  const box = $("#list"); if(!box) return; box.textContent = "";
+  let n = 0;
+  Object.keys(GROUPS).forEach(key => {
+    if(!DATA[key].length) return;
+    box.append(el("h2", "", GROUPS[key].tab)); box.lastChild.style.marginTop = "18px";
+    DATA[key].forEach(x => { n++;
+      const r = el("div", "row"), t = el("div"); t.append(el("b", "", label(key, x)), el("small", "", x.date || x.status || x.author || ""));
+      const a = el("div"), e = el("button", "mini", "Edit"), d = el("button", "mini del", "Remove"); e.type = d.type = "button";
+      e.onclick = () => startEdit(key, x.id);
+      d.onclick = async () => { if(!confirm("Remove “" + label(key, x) + "” from your site?")) return;
+        try{ say("Removing…"); await change(dd => { dd[key] = dd[key].filter(z => z.id !== x.id); }); say("Removed ✓"); }catch(err){ say(err.message, 1); } };
+      a.append(e, d); r.append(t, a); box.append(r); });
+  });
+  if(!n) box.append(el("p", "lead", "Nothing added yet."));
+  const cats = [...new Set(DATA.gallery.map(g => g.category).filter(Boolean))], dl = $("#cats"); dl.textContent = ""; cats.forEach(c => dl.append(new Option(c)));
+}
+function fillProfile(){
+  const p = DATA.profile || {};
+  PROFILE.forEach(f => { const i = $("#pr_" + f.n); i.value = f.n === "interests" ? (p.interests || []).join(", ") : (p[f.n] || ""); });
+}
+
+$("#connect").onclick = async () => {
+  const b = $("#connect"); b.disabled = true;
+  try{
+    const f = await api("data.json");
+    DATA = Object.assign(blank(), f ? JSON.parse(fromB64(f.content)) : {}); remember();
+    build(); Object.keys(GROUPS).forEach(resetForm); fillProfile(); renderManage();
+    $("#login").hidden = true; $("#app").hidden = false; $("#who").textContent = $("#owner").value.trim() + " / " + $("#repo").value.trim(); show("profile"); say("Connected ✓");
+  }catch(e){ say(e.message, 1); }
+  b.disabled = false;
+};
+$("#out").onclick = e => { e.preventDefault(); try{ localStorage.removeItem("ed_token"); }catch(x){} location.reload(); };
+
+</script>
+</body>
+</html>
