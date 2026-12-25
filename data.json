@@ -153,5 +153,16 @@
       ]
     }
   ],
-  "days": []
+  "days": [
+    {
+      "id": "1798195892371",
+      "title": "Days I'm celebratin'",
+      "category": "Campus",
+      "date": "2026-10-01",
+      "text": "কী বিরাগের রাগিনী যাও গাহিয়া...\nSaree: Khut খুঁত",
+      "images": [
+        "days/1798195892371-0-my2vemj8.jpg"
+      ]
+    }
+  ]
 }
