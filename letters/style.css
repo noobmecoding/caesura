@@ -1,0 +1,456 @@
+:root {
+  --bg-top: #141110;
+  --bg-bottom: #241b16;
+  --card-bg: rgba(255, 249, 240, 0.96);
+  --card-border: rgba(120, 82, 54, 0.22);
+  --ink-dark: #231914;
+  --ink-muted: #675448;
+  --ink-light: #f7efe4;
+  --accent: #8f2d24;
+  --accent-hover: #732119;
+  --gold: #c89d54;
+  --paper-bg: #fcf7ee;
+  --paper-line: rgba(138, 102, 72, 0.14);
+  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
+  color: var(--ink-light);
+  background:
+    radial-gradient(circle at top center, rgba(200, 157, 84, 0.14), transparent 48%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.page-shell {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 36px 18px 64px;
+}
+
+/* Header */
+.archive-header {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.main-title {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff8ee;
+}
+
+.subtitle {
+  margin: 0 auto;
+  max-width: 560px;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: rgba(247, 239, 228, 0.84);
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  color: var(--ink-dark);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 20px;
+}
+
+/* Letter Selector */
+.selector-card {
+  padding: 16px 20px;
+}
+
+.letter-selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.selector-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.select-wrap {
+  min-width: 165px;
+}
+
+.letter-dropdown {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: "Plus Jakarta Sans", "Hind Siliguri", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+  background-color: #fff;
+  border: 1px solid rgba(120, 82, 54, 0.35);
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+}
+
+.letter-dropdown:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(143, 45, 36, 0.15);
+}
+
+/* Envelope Card */
+.envelope-card {
+  padding: 18px;
+  background: rgba(244, 232, 212, 0.96);
+}
+
+.envelope-visual {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, #f7ebd7 0%, #efe0c4 100%);
+  border: 1px solid rgba(130, 90, 56, 0.25);
+  padding: 36px 22px 30px;
+  min-height: 330px;
+}
+
+.envelope-airmail-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #8f2d24 0px,
+    #8f2d24 12px,
+    #f7ebd7 12px,
+    #f7ebd7 22px,
+    #294866 22px,
+    #294866 34px,
+    #f7ebd7 34px,
+    #f7ebd7 44px
+  );
+  opacity: 0.9;
+}
+
+.envelope-flap,
+.envelope-crease-left,
+.envelope-crease-right {
+  pointer-events: none;
+}
+
+.envelope-stamp {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 58px;
+  height: 68px;
+  border: 2px dashed rgba(143, 45, 36, 0.55);
+  border-radius: 8px;
+  background: rgba(255, 252, 246, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  transform: rotate(3deg);
+}
+
+.envelope-stamp span {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.envelope-stamp strong {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.1;
+}
+
+.wax-seal {
+  position: absolute;
+  top: 24px;
+  left: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #b53b2f, #731d15);
+  box-shadow: 0 4px 12px rgba(79, 17, 12, 0.35), inset 0 1px 2px rgba(255, 220, 200, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f7dfb2;
+  font-size: 1rem;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.envelope-visual.is-open .wax-seal {
+  transform: scale(0.82);
+  opacity: 0.45;
+}
+
+/* Addresses */
+.envelope-addresses {
+  margin-top: 46px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 560px) {
+  .envelope-addresses {
+    grid-template-columns: 0.9fr 1.2fr;
+    align-items: start;
+  }
+}
+
+.address-heading {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.sender-lines,
+.recipient-script {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--ink-dark);
+}
+
+.recipient-script {
+  font-weight: 500;
+}
+
+/* Unlocked Letter Inside Envelope */
+.inside-letter {
+  margin-top: 22px;
+  background: var(--paper-bg);
+  border: 1px solid rgba(120, 82, 54, 0.25);
+  border-radius: 14px;
+  padding: 22px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.inside-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.dispatch-meta {
+  margin: 0 0 4px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.letter-title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.reseal-btn {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  font-family: "Hind Siliguri", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(143, 45, 36, 0.08);
+  border: 1px solid rgba(143, 45, 36, 0.28);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.reseal-btn:hover {
+  background: rgba(143, 45, 36, 0.16);
+}
+
+.letter-body {
+  font-size: 1.04rem;
+  line-height: 1.9;
+  color: var(--ink-dark);
+  white-space: pre-line;
+}
+
+/* Media Blocks */
+.media-block {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(120, 82, 54, 0.28);
+}
+
+.media-heading {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.letter-audio {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.audio-hint {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.protected-media {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(120, 82, 54, 0.22);
+  background: #f5ede0;
+}
+
+#letter-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Auth Card */
+.auth-card {
+  padding: 22px 20px;
+}
+
+.auth-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.auth-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.letter-badge {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(143, 45, 36, 0.1);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.passphrase-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  font-family: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
+  font-size: 1rem;
+  color: var(--ink-dark);
+  background: #fff;
+  border: 1px solid rgba(120, 82, 54, 0.35);
+  border-radius: 11px;
+  outline: none;
+}
+
+.passphrase-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(143, 45, 36, 0.14);
+}
+
+.secondary-btn {
+  padding: 0 16px;
+  font-family: "Hind Siliguri", sans-serif;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+  background: #efe4d2;
+  border: 1px solid rgba(120, 82, 54, 0.3);
+  border-radius: 11px;
+  cursor: pointer;
+}
+
+.secondary-btn:hover {
+  background: #e5d5bc;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 13px 18px;
+  font-family: "Hind Siliguri", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.primary-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.status-msg {
+  margin: 12px 0 0;
+  min-height: 20px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--accent);
+}
