@@ -3,377 +3,349 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Portfolio</title>
-<meta name="description" content="Personal portfolio" id="desc">
+<title>Airin Labonno</title>
+<meta name="description" content="Airin Labonno: recitation, debate, policy, literature and university days.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400&family=Hind+Siliguri:wght@400;500;700&family=Noto+Serif+Bengali:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf5ef;--paper:#fffdf9;--ink:#2b2030;--mute:#76697b;--line:#eadfd6;--deep:#5a2751;--rose:#c95b7c;--gold:#b8863b;
- --grad:linear-gradient(135deg,#5a2751 0%,#a63f67 55%,#d9738f 100%);--on:#fff;--glass:rgba(250,245,239,.84);
- --serif:"Playfair Display",Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
- --r:24px;--shadow:0 24px 50px -26px rgba(90,39,81,.45)}
-[data-theme=dark]{--bg:#140e17;--paper:#1d1521;--ink:#f6eef5;--mute:#a99cae;--line:#33283a;--deep:#e9b3cc;--rose:#e58aa8;--gold:#d8a85a;
- --grad:linear-gradient(135deg,#e58aa8 0%,#b66cae 55%,#8a5fc4 100%);--on:#1a0f1d;--glass:rgba(20,14,23,.84);--shadow:0 24px 50px -26px rgba(0,0,0,.8)}
+:root{--bg:#f3eee4;--paper:#faf7f0;--ink:#0d0d0d;--red:#c1121f;--mute:#5d574d;--line:rgba(13,13,13,.2);
+ --sans:"Inter Tight","Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Newsreader","Noto Serif Bengali",Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
-img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
-section{padding:84px 0;scroll-margin-top:56px}
-.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);font-weight:700}
-h2{font-family:var(--serif);font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.1;font-weight:600;letter-spacing:-.01em;margin:10px 0 30px}
-em{font-style:italic;color:var(--rose)}
-/* header */
-.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
-.top.scrolled{background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:12px;height:64px}
-.brand,.ctl{position:relative;z-index:2}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:1.1rem}
-.mono{width:38px;height:38px;border-radius:50%;background:var(--grad);color:var(--on);display:grid;place-items:center;font-size:1.15rem}
-.spacer{flex:1}
-.ctl{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center}
-.nav{position:fixed;inset:0;z-index:1;background:var(--bg);display:none;flex-direction:column;justify-content:center;align-items:center;gap:22px;font-family:var(--serif);font-size:2.1rem}
-.nav.open{display:flex}
-.nav a{transition:.2s}.nav a:hover{color:var(--rose)}
-@media(min-width:900px){.nav{position:static;display:flex;flex-direction:row;gap:28px;font-family:var(--sans);font-size:.92rem;background:none;z-index:2}.burger{display:none}}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+/* masthead */
+.mast{padding:22px 0 16px}
+.mast-row{display:flex;align-items:center;gap:22px}
+.logo{font-weight:800;letter-spacing:-.055em;line-height:.88;font-size:clamp(1.9rem,7vw,2.8rem)}
+.logo span{display:block}.logo i{display:inline-block;width:.3em;height:.3em;background:var(--red);margin-left:.08em}
+.mtag{border-left:1px solid var(--ink);padding-left:22px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;line-height:1.75;white-space:pre-line;font-weight:500;max-width:260px}
+.mast-r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.ico{width:42px;height:42px;display:grid;place-items:center}.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;padding:15px 26px;transition:.2s}
+.btn:hover{background:#000}.btn.sm{padding:13px 22px}
+@media(max-width:760px){.mtag{display:none}.mast-r .btn{display:none}}
+.nav{position:sticky;top:0;z-index:30;background:var(--bg);border-block:1px solid var(--ink)}
+.nav ul{display:flex;gap:clamp(20px,3.2vw,46px);list-style:none;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.nav ul::-webkit-scrollbar{display:none}
+.nav a{display:block;padding:15px 0;font-size:.73rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;border-bottom:3px solid transparent;margin-bottom:-1px;transition:.2s}
+.nav a:hover{color:var(--red)}.nav a.on{color:var(--red);border-color:var(--red)}
 /* hero */
-.hero{min-height:100svh;display:grid;align-items:center;padding:110px 0 70px;position:relative;overflow:hidden}
-.hero .wrap{display:grid;gap:46px;align-items:center}
-@media(min-width:900px){.hero .wrap{grid-template-columns:1.15fr .85fr}}
-.hero h1{font-family:var(--serif);font-size:clamp(3rem,12vw,6.6rem);line-height:.98;font-weight:600;letter-spacing:-.025em;margin:16px 0 20px}
-.tagline{font-size:1.12rem;color:var(--mute);max-width:44ch}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:14px 26px;font-weight:700;transition:.25s}
-.btn.primary{background:var(--grad);color:var(--on);box-shadow:var(--shadow)}.btn.primary:hover{transform:translateY(-3px)}
-.btn.ghost{border:1.5px solid var(--line);background:var(--paper)}.btn.ghost:hover{border-color:var(--rose);color:var(--rose)}
-.stats{display:flex;gap:30px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line)}
-.stats b{display:block;font-family:var(--serif);font-size:2.2rem;line-height:1;font-weight:600}
-.stats span{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.art{position:relative;width:min(340px,78%);aspect-ratio:4/5;margin:0 auto}
-.arch{position:absolute;inset:0;border-radius:999px 999px 30px 30px;overflow:hidden;background:var(--grad);box-shadow:var(--shadow);z-index:1}
-.arch img{width:100%;height:100%;object-fit:cover}
-.ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:9rem;color:var(--on);opacity:.92}
-.ring{position:absolute;inset:0;border:1.5px solid var(--rose);border-radius:999px 999px 30px 30px;transform:translate(16px,16px);opacity:.5}
-.blob{position:absolute;width:300px;height:300px;border-radius:50%;filter:blur(80px);opacity:.28;background:var(--rose);right:-90px;top:6%;pointer-events:none}
-.blob.b2{background:#8a5fc4;left:-120px;right:auto;top:auto;bottom:0;opacity:.2}
-.float{position:absolute;z-index:3;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 16px;box-shadow:var(--shadow);font-size:.82rem;line-height:1.35;animation:bob 6s ease-in-out infinite;max-width:190px}
-.float small{display:block;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);font-weight:700}
-.float b{font-family:var(--serif);font-size:.98rem;font-weight:600}
-.f1{left:-12%;bottom:12%}.f2{right:-10%;top:8%;animation-delay:-3s}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.mq{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;background:var(--paper)}
-.mq-track{display:flex;width:max-content;animation:slide 32s linear infinite;font-family:var(--serif);font-style:italic;font-size:1.7rem}
-.mq-track span{padding-right:44px}.mq-track span::after{content:"✦";margin-left:44px;color:var(--rose);font-style:normal;font-size:.85rem}
-@keyframes slide{to{transform:translateX(-50%)}}
-/* about */
-.about{display:grid;gap:40px}@media(min-width:900px){.about{grid-template-columns:1.2fr .8fr;gap:70px;align-items:start}}
-.prose p{font-size:1.08rem;margin-bottom:1.1em}
-.prose p:first-child::first-letter{font-family:var(--serif);font-size:3.6rem;float:left;line-height:.85;padding:6px 10px 0 0;color:var(--rose)}
-.facts{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px 26px;box-shadow:var(--shadow)}
-.facts div{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px solid var(--line)}.facts div:last-child{border:0}
-.facts dt{color:var(--mute);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding-top:3px;white-space:nowrap;flex:none}
-.facts dd{font-weight:600;text-align:right}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{padding:8px 16px;border-radius:99px;border:1px solid var(--line);font-size:.86rem;background:var(--paper)}
-/* journey */
-.tl{position:relative;display:grid;gap:18px;padding-left:30px}
-.tl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--rose),transparent)}
-.tl-item{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;grid-template-columns:auto 1fr;gap:18px;transition:.3s}
-.tl-item:hover{transform:translateX(4px);box-shadow:var(--shadow)}
-.tl-item::before{content:"";position:absolute;left:-29px;top:32px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--rose)}
-.logo{width:54px;height:54px;border-radius:16px;background:var(--grad);color:var(--on);display:grid;place-items:center;font-family:var(--serif);font-size:1.5rem;overflow:hidden}
-.logo img{width:100%;height:100%;object-fit:cover}
-.tl h3{font-family:var(--serif);font-size:1.3rem;line-height:1.25;font-weight:600}
-.role{color:var(--rose);font-weight:700}
-.when{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:2px 0 8px}
-.now{display:inline-block;background:var(--rose);color:#fff;border-radius:99px;padding:2px 10px;font-size:.6rem;letter-spacing:.12em;margin-left:8px;vertical-align:middle;text-transform:uppercase}
-.tl p{color:var(--mute);font-size:.95rem}
-/* gallery */
-.filters{display:flex;gap:8px;overflow-x:auto;margin-bottom:24px;scrollbar-width:none;padding-bottom:4px}.filters::-webkit-scrollbar{display:none}
-.pill{flex:none;padding:9px 20px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:.88rem;transition:.2s}
-.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.mason{columns:2;column-gap:12px}@media(min-width:760px){.mason{columns:3;column-gap:16px}}
-.shot{break-inside:avoid;margin-bottom:12px;position:relative;border-radius:18px;overflow:hidden;display:block;width:100%;background:var(--line);padding:0}
-@media(min-width:760px){.shot{margin-bottom:16px}}
-.shot img{width:100%;height:auto;transition:transform .7s}.shot:hover img{transform:scale(1.05)}
-.cap{position:absolute;inset:auto 0 0 0;padding:38px 14px 12px;background:linear-gradient(transparent,rgba(20,10,22,.8));color:#fff;text-align:left;font-family:var(--serif);font-size:1rem;opacity:0;transform:translateY(8px);transition:.3s}
-.shot:hover .cap,.shot:focus-visible .cap{opacity:1;transform:none}
-@media(hover:none){.cap{opacity:1;transform:none;font-size:.85rem;padding-top:28px}}
-/* quotes */
-.qband{background:var(--grad);color:var(--on);text-align:center;padding:90px 0}
-.qband blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,5vw,2.9rem);line-height:1.3;max-width:900px;margin:auto;transition:opacity .6s;white-space:pre-line}
-.qband cite{display:block;margin-top:20px;font-style:normal;letter-spacing:.2em;text-transform:uppercase;font-size:.74rem;opacity:.85}
-.qmark{font-family:var(--serif);font-size:5rem;line-height:.5;opacity:.5}
-/* writing */
-.cards{display:grid;gap:16px}@media(min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}@media(min-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}}
-.wcard{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:10px;transition:.3s}
-.wcard:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--rose)}
-.tag{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);font-weight:700}
-.wcard h3{font-family:var(--serif);font-size:1.5rem;line-height:1.2;font-weight:600}
-.wcard p{color:var(--mute);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;font-family:var(--serif);font-style:italic}
-.more{margin-top:auto;padding-top:8px;color:var(--rose);font-weight:700;font-size:.9rem}
-/* books */
-.shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 14px}@media(min-width:760px){.shelf{grid-template-columns:repeat(4,1fr);gap:28px 20px}}
-.cover{aspect-ratio:2/3;border-radius:6px 14px 14px 6px;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;box-shadow:var(--shadow),inset 7px 0 0 rgba(0,0,0,.2);transition:.3s}
-.book:hover .cover{transform:translateY(-6px) rotate(-1deg)}
-.cover h3{font-family:var(--serif);font-size:1.12rem;line-height:1.2;font-weight:600}
-.cover small{opacity:.88;letter-spacing:.1em;text-transform:uppercase;font-size:.6rem}
-.meta{padding:14px 2px}
-.stars{color:var(--gold);letter-spacing:2px;font-size:.9rem}
-.status{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:700}
-.book p{font-size:.85rem;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
-/* contact */
-.contact{background:var(--paper);border:1px solid var(--line);border-radius:36px;padding:clamp(34px,7vw,72px) 22px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.contact::before{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:var(--rose);filter:blur(90px);opacity:.2}
-.contact>*{position:relative}.contact h2{font-size:clamp(2.4rem,9vw,4.8rem);margin-bottom:12px}.contact p{color:var(--mute);max-width:46ch;margin:auto}
-.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
-footer{text-align:center;padding:44px 20px 60px;color:var(--mute);font-size:.82rem;letter-spacing:.06em}
-.empty{padding:44px 20px;border:1.5px dashed var(--line);border-radius:var(--r);text-align:center;color:var(--mute);font-family:var(--serif);font-style:italic;font-size:1.1rem}
-/* modal */
-.modal{position:fixed;inset:0;z-index:100;background:rgba(15,8,18,.93);display:grid;place-items:center;padding:14px;opacity:0;pointer-events:none;transition:opacity .3s}
-.modal.on{opacity:1;pointer-events:auto}
-.sheet{background:var(--paper);border-radius:26px;max-width:900px;width:100%;max-height:94svh;overflow:auto;position:relative}
-.sheet.lb{background:#0d0810;color:#f6eef5}
-.lb img{width:100%;max-height:68svh;object-fit:contain}
-.info{padding:20px 26px 28px}.info h3{font-family:var(--serif);font-size:1.7rem;font-weight:600;margin:4px 0 6px}.info p{color:#c9bccd;white-space:pre-line}
-.x,.nv{position:absolute;z-index:4;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;width:44px;height:44px;font-size:1.3rem;display:grid;place-items:center}
-.x{top:12px;right:12px}.nv{top:34%}.nv.p{left:10px}.nv.n{right:10px}
-.read{padding:clamp(28px,6vw,64px)}.read h3{font-family:var(--serif);font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;font-weight:600;margin:8px 0 4px}
-.body{font-family:var(--serif);font-size:1.18rem;line-height:1.95;white-space:pre-wrap;margin-top:26px}
-.rd{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}html.js .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.js .rv{opacity:1;transform:none}}
+.hero{display:grid;border-bottom:1px solid var(--ink)}
+.hero-text{padding:40px 20px 44px;position:relative;z-index:2}
+.kicker{display:flex;align-items:center;gap:14px;font-size:.72rem;letter-spacing:.22em;font-weight:800;text-transform:uppercase}
+.kicker::after{content:"";width:30px;height:2px;background:var(--red)}
+.hero h1{font-size:clamp(3.6rem,17vw,8rem);font-weight:800;letter-spacing:-.05em;line-height:.88;margin:24px 0 26px;white-space:pre-line}
+.deck{font-family:var(--serif);font-size:1.3rem;line-height:1.4;max-width:30ch;margin-bottom:30px}
+.hero-art{position:relative;aspect-ratio:4/5;background:#141414;overflow:hidden}
+.hero-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.hero-art.bw>img{filter:grayscale(1) contrast(1.06)}
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 45%);pointer-events:none}
+.noimg{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:12rem;letter-spacing:-.06em;color:#262626}
+.stamp{position:absolute;top:0;right:0;width:48%;min-width:168px;background:var(--red);color:#fff;padding:22px 20px 24px;z-index:3}
+.stamp::before{content:"";display:block;width:36px;height:1px;background:#fff;margin-bottom:12px}
+.stamp .sl{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;opacity:.9}
+.stamp b{display:block;font-size:clamp(1.6rem,5vw,2.3rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+.stamp .dt{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;margin-top:6px}
+.tagv{position:absolute;right:0;bottom:10%;z-index:3;max-width:72%;padding-left:16px;border-left:4px solid var(--red);color:#fff;font-weight:800;font-size:clamp(1.9rem,8vw,3.4rem);line-height:.95;text-transform:uppercase;letter-spacing:-.03em;margin-right:18px}
+@media(min-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:590px}
+ .hero-text{padding:60px 20px 60px max(20px,calc((100vw - 1240px)/2));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+ .hero-art{aspect-ratio:auto}
+}
+/* section heads */
+.sh{display:flex;align-items:center;gap:18px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;font-size:.78rem;margin-bottom:22px}
+.sh i{flex:1;height:2px;background:linear-gradient(var(--red),var(--red)) left/38px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) left 50%/100% 1px no-repeat}
+.sh span{white-space:nowrap}.sh a{font-size:.68rem;white-space:nowrap}.sh a:hover{color:var(--red)}
+.block{padding:46px 0}
+.duo{display:grid;gap:44px}
+@media(min-width:900px){.duo{grid-template-columns:2fr 1fr;gap:0}.duo>div:first-child{padding-right:36px}.duo>div:last-child{padding-left:36px;border-left:1px solid var(--line)}}
+.cards{display:grid;gap:22px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card .im{aspect-ratio:4/5;background:#1b1b1b center/cover;position:relative;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.card:hover .im img{transform:scale(1.04)}
+.card .im.ph{background:var(--red);display:grid;place-items:center;color:#fff;font-weight:800;font-size:3rem;letter-spacing:-.05em}
+.cat{color:var(--red);font-size:.7rem;letter-spacing:.16em;font-weight:800;text-transform:uppercase;margin:14px 0 4px}
+.card h3{font-size:1.65rem;font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.card p{font-family:var(--serif);color:var(--mute);font-size:1.02rem;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card:hover h3{color:var(--red)}
+.latest{list-style:none}
+.latest li{display:grid;grid-template-columns:50px 1fr;gap:4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.latest li:first-child{padding-top:4px}
+.num{color:var(--red);font-size:1.7rem;font-weight:500;line-height:1.1}
+.latest .t{font-weight:800;font-size:1.08rem;line-height:1.2;letter-spacing:-.015em}.latest .t:hover{color:var(--red)}
+.meta{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:7px;font-weight:500}
+.pager{display:flex;align-items:center;gap:8px;margin-top:22px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;flex-wrap:wrap}
+.pager a,.pager span{padding:9px 14px;border:1px solid var(--ink)}
+.pager a:hover{background:var(--ink);color:var(--bg)}.pager .cur{background:var(--ink);color:var(--bg)}.pager .gap{flex:1;border:0;padding:0}
+.pager .nx{background:var(--red);border-color:var(--red);color:#fff}.pager .nx:hover{background:#000;border-color:#000}
+.empty{border:1px dashed var(--ink);padding:36px 22px;font-family:var(--serif);font-style:italic;color:var(--mute);font-size:1.1rem}
+/* feature band */
+.band{display:grid;gap:30px;align-items:center}
+@media(min-width:800px){.band{grid-template-columns:1.05fr 1fr;gap:56px}}
+.band .im{aspect-ratio:4/3;background:#151515;position:relative;overflow:hidden}
+.band .im img{width:100%;height:100%;object-fit:cover}
+.band .im.ph::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 52%,var(--red) 52%)}
+.band h2{font-size:clamp(2.6rem,8vw,5rem);font-weight:800;letter-spacing:-.05em;line-height:.92;margin-bottom:20px}
+.band p{font-family:var(--serif);font-size:1.3rem;line-height:1.45;margin-bottom:26px;max-width:34ch}
+/* pages */
+.ph-head{padding:54px 0 30px;border-bottom:1px solid var(--ink)}
+.ph-head h1{font-size:clamp(3rem,13vw,7rem);font-weight:800;letter-spacing:-.05em;line-height:.9;text-transform:none}
+.ph-head p{font-family:var(--serif);font-size:1.3rem;margin-top:16px;max-width:44ch;color:var(--mute)}
+.list-wide{max-width:860px;margin:34px 0 60px}
+.list-wide .latest li{grid-template-columns:64px 1fr}
+.list-wide .t{font-size:1.5rem}
+.grid3{display:grid;gap:30px 22px;grid-template-columns:1fr 1fr;margin:36px 0 60px}
+@media(min-width:900px){.grid3{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.grid3{grid-template-columns:1fr}}
+.art{max-width:780px;margin:0 auto;padding:46px 0 70px}
+.back{font-size:.7rem;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:var(--mute)}.back:hover{color:var(--red)}
+.art h1{font-size:clamp(2.3rem,8.5vw,4.4rem);font-weight:800;letter-spacing:-.045em;line-height:1;margin:16px 0 16px}
+.art .meta{margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid var(--ink)}
+.body{font-family:var(--serif);font-size:1.3rem;line-height:1.85}
+.body p{margin-bottom:1.15em;white-space:pre-line}
+.body h2{font-family:var(--sans);font-weight:800;font-size:1.55rem;letter-spacing:-.025em;margin:1.7em 0 .5em;line-height:1.15}
+.figs{display:grid;gap:14px;margin:30px 0}
+.figs.multi{grid-template-columns:1fr 1fr}@media(max-width:560px){.figs.multi{grid-template-columns:1fr}}
+.figs img{width:100%;height:auto;background:#ddd}
+.pn{display:grid;gap:14px;margin-top:50px;border-top:1px solid var(--ink);padding-top:22px}
+@media(min-width:700px){.pn{grid-template-columns:1fr 1fr}.pn a:last-child{text-align:right}}
+.pn small{display:block;font-size:.64rem;letter-spacing:.17em;text-transform:uppercase;color:var(--red);font-weight:800}
+.pn b{font-size:1.2rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.prof{display:grid;gap:34px;padding:50px 0 70px}
+@media(min-width:900px){.prof{grid-template-columns:.8fr 1.2fr;gap:70px}}
+.prof .pic{aspect-ratio:4/5;background:#141414;position:relative;overflow:hidden}
+.prof .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}.prof .pic.bw img{filter:grayscale(1) contrast(1.06)}
+.prof .pic::after{content:"";position:absolute;left:0;bottom:0;width:38%;height:10px;background:var(--red)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.links a{border:1px solid var(--ink);padding:12px 20px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.links a:hover{background:var(--ink);color:var(--bg)}
+footer{border-top:1px solid var(--ink);margin-top:20px;padding:44px 0 56px}
+.foot{display:grid;gap:30px}@media(min-width:800px){.foot{grid-template-columns:1.2fr 1fr 1fr}}
+.foot h4{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:12px;font-weight:800}
+.foot a{display:block;padding:4px 0;font-weight:500}.foot a:hover{color:var(--red)}
+.copy{margin-top:34px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(13,13,13,.6);opacity:0;pointer-events:none;transition:opacity .25s}.ov.on{opacity:1;pointer-events:auto}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(400px,90vw);background:var(--bg);padding:24px 26px;overflow:auto;transform:translateX(100%);transition:transform .3s}.ov.on .panel{transform:none}
+.panel .x{margin-left:auto;display:block;font-size:1.4rem;width:42px;height:42px}
+.panel a.big{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.035em;padding:9px 0;border-bottom:1px solid var(--line)}.panel a.big:hover,.panel a.big.on{color:var(--red)}
+.panel .links{margin-top:24px}
+.sov{display:grid;place-items:start center;padding:7vh 14px}
+.sbox{background:var(--bg);width:min(740px,100%);padding:24px;max-height:86vh;overflow:auto}
+.sbox input{width:100%;font:inherit;font-size:1.6rem;font-weight:800;letter-spacing:-.03em;border:0;border-bottom:2px solid var(--ink);background:none;padding:10px 0;outline:0;color:var(--ink)}
+.res a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.res a b{display:block;font-size:1.15rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}.res a:hover b{color:var(--red)}
+.res .cat{margin:0 0 3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 </style>
 </head>
 <body>
-<header class="top" id="top">
-  <div class="wrap bar">
-    <a class="brand" href="#home"><span class="mono" id="mono">A</span><span id="brandName"></span></a>
-    <span class="spacer"></span>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="#about">About</a><a href="#journey">Journey</a><a href="#gallery">Gallery</a><a href="#writing">Writing</a><a href="#books">Books</a><a href="#contact">Contact</a>
-    </nav>
-    <button class="ctl" id="theme" aria-label="Switch light or dark mode">☾</button>
-    <button class="ctl burger" id="burger" aria-label="Menu" aria-expanded="false">≡</button>
+<header class="mast"><div class="wrap mast-row">
+  <a class="logo" href="#/" aria-label="Home"><span id="logoA">Airin</span><span id="logoB">Labonno</span></a>
+  <p class="mtag" id="mtag"></p>
+  <div class="mast-r">
+    <button class="ico" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+    <a class="btn sm" href="#/profile">Read Profile</a>
+    <button class="ico" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
   </div>
-</header>
+</div></header>
+<nav class="nav" aria-label="Main"><div class="wrap"><ul id="nav"></ul></div></nav>
+<main id="view"></main>
+<footer><div class="wrap"><div class="foot" id="foot"></div><p class="copy" id="copy"></p></div></footer>
 
-<main>
-<section class="hero" id="home">
-  <i class="blob"></i><i class="blob b2"></i>
-  <div class="wrap">
-    <div>
-      <span class="eyebrow" id="eyebrow"></span>
-      <h1 id="hName"></h1>
-      <p class="tagline" id="tagline"></p>
-      <div class="cta"><a class="btn primary" href="#gallery">View gallery →</a><a class="btn ghost" href="#contact">Say hello</a></div>
-      <div class="stats" id="stats"></div>
-    </div>
-    <div class="art" id="art"><div class="ring"></div><div class="arch" id="arch"><span class="ini" id="ini"></span></div></div>
-  </div>
-</section>
-
-<div class="mq" id="mq" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
-
-<section id="about"><div class="wrap about">
-  <div class="rv"><span class="eyebrow">About me</span><h2>A little about <em>me</em></h2><div class="prose" id="aboutText"></div><div class="chips" id="interests"></div></div>
-  <aside class="facts rv"><dl id="facts"></dl></aside>
-</div></section>
-
-<section id="journey"><div class="wrap">
-  <div class="rv"><span class="eyebrow">Organisations</span><h2>My <em>journey</em></h2></div>
-  <div class="tl" id="tl"></div>
-</div></section>
-
-<section id="gallery"><div class="wrap" id="gbox">
-  <div class="rv"><span class="eyebrow">Photo gallery</span><h2>Moments I <em>kept</em></h2></div>
-  <div class="filters" id="filters"></div><div class="mason" id="mason"></div>
-</div></section>
-
-<div class="qband" id="qband" hidden><div class="wrap"><div class="qmark">“</div><blockquote id="qtext"></blockquote><cite id="qauth"></cite></div></div>
-
-<section id="writing"><div class="wrap">
-  <div class="rv"><span class="eyebrow">Writing corner</span><h2>Words I <em>wrote</em></h2></div>
-  <div class="cards" id="wlist"></div>
-</div></section>
-
-<section id="books"><div class="wrap">
-  <div class="rv"><span class="eyebrow">Bookshelf</span><h2>Lost in <em>pages</em></h2></div>
-  <div class="shelf" id="shelf"></div>
-</div></section>
-
-<section id="contact"><div class="wrap"><div class="contact rv">
-  <span class="eyebrow">Contact</span><h2>Let's <em>connect</em></h2>
-  <p>A question, a collaboration, or simply a hello. I would love to hear from you.</p>
-  <div class="links" id="links"></div>
-</div></div></section>
-</main>
-
-<footer id="foot"></footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="ov" id="menu"><div class="panel"><button class="x" aria-label="Close">✕</button><div id="panelLinks"></div></div></div>
+<div class="ov sov" id="sov"><div class="sbox"><input id="q" type="search" placeholder="Search stories…" aria-label="Search" autocomplete="off"><div class="res" id="res"></div></div></div>
 <script>
-document.documentElement.classList.add("js");
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const el = (t, c, x) => { const e = document.createElement(t); if(c) e.className = c; if(x != null && x !== "") e.textContent = x; return e; };
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, props, ...kids){
+  const e = document.createElement(tag);
+  if(props) for(const k in props){ const v = props[k]; if(v == null || v === false) continue; if(k === "class") e.className = v; else if(k === "text") e.textContent = v; else if(k.startsWith("on")) e[k] = v; else e.setAttribute(k, v); }
+  kids.flat().forEach(c => { if(c == null || c === false) return; e.append(c.nodeType ? c : document.createTextNode(c)); });
+  return e;
+}
 const safePath = p => typeof p === "string" && /^[\w\-./]+$/.test(p) && !p.includes("..") && !p.startsWith("/") ? p : "";
 const link = u => { u = (u || "").trim(); if(!u) return ""; if(/^https?:\/\//i.test(u)) return u; return /^[\w-]+(\.[\w-]+)+/.test(u) ? "https://" + u : ""; };
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const fmtM = v => { const m = /^(\d{4})-(\d{2})/.exec(v || ""); return m ? MON[+m[2]-1] + " " + m[1] : ""; };
 const fmtD = v => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || ""); return m ? (+m[3]) + " " + MON[+m[2]-1] + " " + m[1] : ""; };
-const DEFAULT = { name: "Your Name", tagline: "Words, stories and the spaces in between.", about: "", university: "", department: "", year: "", location: "", interests: [], email: "", facebook: "", instagram: "", linkedin: "", photo: "" };
-const empty = (box, text) => box.append(el("div", "empty", text));
+const mins = t => Math.max(1, Math.ceil((t || "").trim().split(/\s+/).length / 200));
+const CATS = [["recitation","Recitation"],["debate","Debate"],["policy","Policy"],["literature","Literature"],["leadership","Leadership"]];
+const NAV = [["home","Home","#/"]].concat(CATS.map(c => [c[0], c[1], "#/" + c[0]]), [["days","University Days","#/days"],["about","About","#/about"]]);
+const catName = k => (CATS.find(c => c[0] === (k || "").toLowerCase()) || [0, k || "General"])[1];
+const DEF = {
+  profile: {name: "Airin Labonno", role: "", bio: "", facebook: "", instagram: "", email: "", photo: ""},
+  site: {mast: "A personal magazine of\nwords, voices and\nuniversity days", heroLabel: "Featured", heroTitle: "Airin\nLabonno", heroDeck: "", heroTag: "Words & voices", heroBtn: "Read Profile", bw: true, about: ""},
+  cats: {}, feature: {kicker: "University Days", title: "", deck: "", btn: "Read more", view: "days", image: ""}
+};
+let D = {profile: DEF.profile, site: DEF.site, cats: {}, feature: DEF.feature, latest: [], days: []};
+const view = $("#view");
+const byDate = a => a.slice().sort((x, y) => (y.date || "").localeCompare(x.date || "") || String(y.id).localeCompare(String(x.id)));
+const imgs = e => (e.images || []).map(safePath).filter(Boolean);
+const rich = text => (text || "").split(/\r?\n\s*\n/).map(s => s.trim()).filter(Boolean).flatMap(b => { if(!b.startsWith("## ")) return [h("p", {text: b})]; const i = b.indexOf("\n"), t = (i < 0 ? b : b.slice(0, i)).slice(3).trim(), r = i < 0 ? "" : b.slice(i + 1).trim(); return r ? [h("h2", {text: t}), h("p", {text: r})] : [h("h2", {text: t})]; });
+const empty = t => h("div", {class: "empty", text: t});
 
-fetch("data.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => {
-  const P = Object.assign({}, DEFAULT, d.profile || {});
-  const orgs = d.orgs || [], gallery = d.gallery || [], writing = d.writing || [], books = d.books || [], quotes = d.quotes || [];
+/* ---------- pieces ---------- */
+function secHead(title, href, label){ return h("div", {class: "sh"}, h("span", {text: title}), h("i"), href && h("a", {href, text: label})); }
+function dayCard(e){
+  const im = imgs(e)[0];
+  return h("a", {class: "card", href: "#/read/days/" + encodeURIComponent(e.id)},
+    h("div", {class: "im" + (im ? "" : " ph")}, im ? h("img", {src: im, alt: e.title, loading: "lazy"}) : (e.title || "A")[0]),
+    h("div", {class: "cat", text: e.category || "University days"}), h("h3", {text: e.title}), h("p", {text: (e.text || "").replace(/^## .*$/gm, "").trim()}));
+}
+function list(items, start){
+  const ol = h("ol", {class: "latest"});
+  items.forEach((e, i) => ol.append(h("li", null, h("span", {class: "num", text: String(start + i + 1).padStart(2, "0")}),
+    h("div", null, h("a", {class: "t", href: "#/read/latest/" + encodeURIComponent(e.id), text: e.title}),
+      h("div", {class: "meta", text: [catName(e.category), mins(e.text) + " min read", fmtD(e.date)].filter(Boolean).join(" — ")})))));
+  return ol;
+}
+function pager(base, page, total){
+  if(total <= 1) return null;
+  const url = n => n === 1 ? (base === "#/page" ? "#/" : base) : base + "/" + n;
+  const p = h("nav", {class: "pager", "aria-label": "Pages"});
+  if(page > 1) p.append(h("a", {href: url(page - 1), text: "← Previous"}));
+  for(let n = 1; n <= total; n++) p.append(n === page ? h("span", {class: "cur", text: n}) : h("a", {href: url(n), text: n}));
+  p.append(h("span", {class: "gap"}));
+  if(page < total) p.append(h("a", {class: "nx", href: url(page + 1), text: "Next Page →"}));
+  return p;
+}
+const photoCands = () => [safePath(D.profile.photo), "me.jpg", "me.jpeg", "me.png", "me.webp", "me.img"].filter(Boolean);
+function loadPhoto(box){
+  const c = photoCands();
+  (function next(i){
+    if(i >= c.length) return;
+    const im = new Image(); im.alt = D.profile.name;
+    im.onload = () => { const ph = $(".noimg", box); if(ph) ph.remove(); box.prepend(im); };
+    im.onerror = () => next(i + 1); im.src = c[i];
+  })(0);
+}
+function socials(){
+  const out = [], f = link(D.profile.facebook), i = link(D.profile.instagram), m = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(D.profile.email || "") ? D.profile.email : "";
+  if(f) out.push(h("a", {href: f, target: "_blank", rel: "noopener", text: "Facebook ↗"}));
+  if(i) out.push(h("a", {href: i, target: "_blank", rel: "noopener", text: "Instagram ↗"}));
+  if(m) out.push(h("a", {href: "mailto:" + m, text: "Email ↗"}));
+  return out;
+}
 
-  /* profile */
-  const words = P.name.trim().split(/\s+/);
-  document.title = P.name + " | Portfolio";
-  $("#desc").content = P.tagline;
-  $("#brandName").textContent = words[0];
-  $("#mono").textContent = P.name.trim()[0] || "A";
-  $("#ini").textContent = P.name.trim()[0] || "A";
-  $("#eyebrow").textContent = [P.department, P.university].filter(Boolean).join(" · ");
-  const h1 = $("#hName"); h1.textContent = "";
-  if(words.length > 1) h1.append(words.slice(0, -1).join(" ") + " ");
-  h1.append(el("em", "", words[words.length - 1]));
-  $("#tagline").textContent = P.tagline;
-  const ph = safePath(P.photo);
-  if(ph){ const i = new Image(); i.alt = P.name; i.onload = () => { $("#ini").remove(); $("#arch").prepend(i); }; i.src = ph + "?v=" + encodeURIComponent(ph); }
-
-  const done = books.filter(b => b.status === "Finished").length;
-  [[orgs.length, "Organisations"], [gallery.length, "Photos"], [writing.length, "Written pieces"], [done, "Books read"]].filter(s => s[0]).slice(0, 3)
-    .forEach(s => { const x = el("div"); x.append(el("b", "", s[0]), el("span", "", s[1])); $("#stats").append(x); });
-  if(!$("#stats").children.length) $("#stats").remove();
-
-  const reading = books.find(b => b.status === "Reading");
-  if(reading){ const f = el("div", "float f1"); f.append(el("small", "", "Currently reading"), el("b", "", reading.title)); $("#art").append(f); }
-  const now = orgs.find(o => o.present);
-  if(now){ const f = el("div", "float f2"); f.append(el("small", "", "Currently"), el("b", "", now.role + " · " + now.org)); $("#art").append(f); }
-
-  const words2 = P.interests.length ? P.interests : [];
-  if(words2.length){ const t = $("#mqTrack"); for(let k = 0; k < 8; k++) words2.forEach(w => t.append(el("span", "", w))); } else $("#mq").remove();
-
-  /* about */
-  const paras = (P.about || "").split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
-  if(paras.length) paras.forEach(t => $("#aboutText").append(el("p", "", t))); else empty($("#aboutText"), "Her story will appear here.");
-  [["University", P.university], ["Department", P.department], ["Year", P.year], ["Based in", P.location]].filter(r => r[1]).forEach(r => {
-    const row = el("div"); row.append(el("dt", "", r[0]), el("dd", "", r[1])); $("#facts").append(row);
-  });
-  if(!$("#facts").children.length) $("#facts").closest("aside").remove();
-  P.interests.forEach(w => $("#interests").append(el("span", "chip", w)));
-
-  /* journey */
-  const sorted = orgs.slice().sort((a, b) => (b.present ? 1 : 0) - (a.present ? 1 : 0) || (b.from || "").localeCompare(a.from || ""));
-  if(!sorted.length) empty($("#tl"), "Organisations and roles will appear here."), $("#tl").style.cssText = "padding-left:0";
-  sorted.forEach(o => {
-    const c = el("article", "tl-item rv"), lg = el("div", "logo"), lp = safePath(o.logo);
-    if(lp){ const i = new Image(); i.alt = ""; i.loading = "lazy"; i.src = lp; lg.append(i); } else lg.textContent = (o.org || "?")[0];
-    const b = el("div"), h = el("h3", "", o.org); if(o.present) h.append(el("span", "now", "Present"));
-    b.append(h, el("div", "role", o.role));
-    const w = [fmtM(o.from), o.present ? "Present" : fmtM(o.to)].filter(Boolean).join(" – ");
-    if(w) b.append(el("div", "when", w));
-    if(o.description) b.append(el("p", "", o.description));
-    c.append(lg, b); $("#tl").append(c);
-  });
-
-  /* modal */
-  const modal = $("#modal"); let keyFn = null, back = null;
-  function openModal(node, onKey){ modal.textContent = ""; modal.append(node); modal.classList.add("on"); keyFn = onKey; back = document.activeElement; document.body.style.overflow = "hidden"; const x = $(".x", modal); if(x) x.focus(); }
-  function closeModal(){ modal.classList.remove("on"); keyFn = null; document.body.style.overflow = ""; if(back && back.focus) back.focus(); }
-  modal.onclick = e => { if(e.target === modal) closeModal(); };
-  document.addEventListener("keydown", e => { if(!modal.classList.contains("on")) return; if(e.key === "Escape") closeModal(); else if(keyFn) keyFn(e); });
-
-  /* gallery */
-  const cats = [...new Set(gallery.map(g => g.category).filter(Boolean))];
-  let cat = "All", view = [];
-  function lightbox(i){
-    const g = view[i], s = el("div", "sheet lb"), x = el("button", "x", "✕"); x.setAttribute("aria-label", "Close"); x.onclick = closeModal;
-    const im = new Image(); im.src = safePath(g.image); im.alt = g.title || "";
-    const info = el("div", "info");
-    info.append(el("span", "tag", [g.category, fmtD(g.date)].filter(Boolean).join(" · ")), el("h3", "", g.title || ""));
-    if(g.details) info.append(el("p", "", g.details));
-    s.append(x, im, info);
-    const go = n => lightbox((i + n + view.length) % view.length);
-    if(view.length > 1){ const p = el("button", "nv p", "‹"), n = el("button", "nv n", "›"); p.onclick = () => go(-1); n.onclick = () => go(1); p.setAttribute("aria-label", "Previous"); n.setAttribute("aria-label", "Next"); s.append(p, n); }
-    let sx = 0; s.ontouchstart = e => sx = e.touches[0].clientX; s.ontouchend = e => { const dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx) > 60 && view.length > 1) go(dx < 0 ? 1 : -1); };
-    const was = modal.classList.contains("on"); const b = back;
-    openModal(s, e => { if(e.key === "ArrowLeft") go(-1); if(e.key === "ArrowRight") go(1); });
-    if(was) back = b;
+/* ---------- views ---------- */
+function hero(){
+  const S = D.site, ini = (D.profile.name || "A").trim()[0];
+  const art = h("div", {class: "hero-art" + (S.bw === false ? "" : " bw")}, h("div", {class: "noimg", text: ini}),
+    h("div", {class: "stamp"}, h("span", {class: "sl", text: "Dhaka · Live"}), h("b", {class: "clk"}), h("span", {class: "dt"})),
+    S.heroTag && h("div", {class: "tagv", text: S.heroTag}));
+  loadPhoto(art); tick();
+  return h("section", {class: "hero"},
+    h("div", {class: "hero-text"}, h("div", {class: "kicker", text: S.heroLabel}), h("h1", {text: S.heroTitle || D.profile.name}),
+      S.heroDeck && h("p", {class: "deck", text: S.heroDeck}), h("a", {class: "btn", href: "#/profile", text: (S.heroBtn || "Read Profile") + "  →"})), art);
+}
+function home(page){
+  const L = byDate(D.latest), days = byDate(D.days).slice(0, 2), per = 4, pages = Math.max(1, Math.ceil(L.length / per));
+  page = Math.min(Math.max(1, page), pages);
+  const F = D.feature, fi = safePath(F.image), fv = F.view === "home" ? "#/" : "#/" + (F.view || "days");
+  view.append(hero(),
+    h("div", {class: "wrap"},
+      h("section", {class: "block"}, h("div", {class: "duo"},
+        h("div", null, secHead("My Days", "#/days", "View all →"),
+          days.length ? h("div", {class: "cards"}, days.map(dayCard)) : empty("Moments from university days will appear here.")),
+        h("div", {id: "latest"}, secHead("The Latest"), L.length ? [list(L.slice((page - 1) * per, page * per), (page - 1) * per), pager("#/page", page, pages)] : empty("New stories will appear here.")))),
+      (F.title || fi) && h("section", {class: "block", style: "padding-top:10px"}, secHead(F.kicker || "Featured", fv, "Explore →"),
+        h("div", {class: "band"}, h("div", {class: "im" + (fi ? "" : " ph")}, fi && h("img", {src: fi, alt: F.title, loading: "lazy"})),
+          h("div", null, h("h2", {text: F.title}), F.deck && h("p", {text: F.deck}), h("a", {class: "btn", href: fv, text: (F.btn || "Read more") + "  →"}))))));
+  if(page > 1) setTimeout(() => $("#latest").scrollIntoView(), 0);
+}
+function catView(key, page){
+  const name = key === "days" ? "University Days" : catName(key);
+  const blurb = key === "days" ? (D.cats.days || "Photo stories and memories from life on campus.") : (D.cats[key] || "");
+  const head = h("div", {class: "wrap"}, h("div", {class: "ph-head"}, h("div", {class: "kicker", text: "Section"}), h("h1", {text: name}), blurb && h("p", {text: blurb})));
+  if(key === "days"){
+    const L = byDate(D.days), per = 6, pages = Math.max(1, Math.ceil(L.length / per)); page = Math.min(Math.max(1, page), pages);
+    view.append(head, h("div", {class: "wrap"}, L.length ? [h("div", {class: "grid3"}, L.slice((page - 1) * per, page * per).map(dayCard)), pager("#/days", page, pages), h("div", {style: "height:50px"})] : h("div", {style: "margin:36px 0 60px"}, empty("No stories here yet."))));
+    return;
   }
-  function drawGallery(){
-    const box = $("#mason"); box.textContent = "";
-    view = gallery.filter(g => safePath(g.image) && (cat === "All" || g.category === cat));
-    view.forEach((g, i) => { const b = el("button", "shot"); b.setAttribute("aria-label", "Open photo: " + (g.title || ""));
-      const im = new Image(); im.src = safePath(g.image); im.alt = g.title || ""; im.loading = "lazy";
-      b.append(im, el("span", "cap", g.title || "")); b.onclick = () => lightbox(i); box.append(b); });
-  }
-  if(!gallery.length){ empty($("#gbox"), "Photos will appear here soon."); $("#filters").remove(); $("#mason").remove(); }
-  else {
-    if(cats.length){ ["All"].concat(cats).forEach(c => { const p = el("button", "pill" + (c === cat ? " on" : ""), c); p.onclick = () => { cat = c; $$(".pill").forEach(x => x.classList.toggle("on", x === p)); drawGallery(); }; $("#filters").append(p); }); } else $("#filters").remove();
-    drawGallery();
-  }
+  const L = byDate(D.latest.filter(e => (e.category || "").toLowerCase() === key)), per = 4, pages = Math.max(1, Math.ceil(L.length / per)); page = Math.min(Math.max(1, page), pages);
+  view.append(head, h("div", {class: "wrap"}, h("div", {class: "list-wide"}, L.length ? [list(L.slice((page - 1) * per, page * per), (page - 1) * per), pager("#/" + key, page, pages)] : empty("No stories in " + name + " yet."))));
+}
+function read(col, id){
+  const L = byDate(D[col] || []), i = L.findIndex(e => String(e.id) === id), e = L[i];
+  if(!e){ view.append(h("div", {class: "wrap"}, h("div", {class: "art"}, h("a", {class: "back", href: "#/", text: "← Home"}), h("h1", {text: "Story not found"})))); return; }
+  document.title = e.title + " | " + D.profile.name;
+  const pics = imgs(e), figs = a => a.length ? h("div", {class: "figs" + (a.length > 1 ? " multi" : "")}, a.map(p => h("img", {src: p, alt: e.title, loading: "lazy"}))) : null;
+  const back = col === "days" ? ["#/days", "← University Days"] : (CATS.some(c => c[0] === (e.category || "").toLowerCase()) ? ["#/" + e.category.toLowerCase(), "← " + catName(e.category)] : ["#/", "← Home"]);
+  const nb = (x, dir) => x && h("a", {href: "#/read/" + col + "/" + encodeURIComponent(x.id)}, h("small", {text: dir}), h("b", {text: x.title}));
+  view.append(h("div", {class: "wrap"}, h("article", {class: "art"},
+    h("a", {class: "back", href: back[0], text: back[1]}), h("div", {class: "cat", style: "margin-top:26px", text: col === "days" ? (e.category || "University days") : catName(e.category)}),
+    h("h1", {text: e.title}), h("div", {class: "meta", text: [fmtD(e.date), mins(e.text) + " min read"].filter(Boolean).join(" — ")}),
+    pics[0] && figs([pics[0]]), h("div", {class: "body"}, rich(e.text)), figs(pics.slice(1)),
+    h("div", {class: "pn"}, nb(L[i + 1], "← Older"), nb(L[i - 1], "Newer →")))));
+}
+function profile(){
+  const P = D.profile, S = D.site, pic = h("div", {class: "pic" + (S.bw === false ? "" : " bw")}, h("div", {class: "noimg", text: (P.name || "A")[0]}));
+  loadPhoto(pic);
+  view.append(h("div", {class: "wrap"}, h("div", {class: "prof"}, pic,
+    h("div", null, h("div", {class: "kicker", text: "Profile"}), h("h1", {style: "font-size:clamp(2.8rem,10vw,5.6rem);font-weight:800;letter-spacing:-.05em;line-height:.92;margin:20px 0 14px", text: P.name}),
+      P.role && h("p", {class: "deck", style: "max-width:none", text: P.role}), h("div", {class: "body"}, P.bio ? rich(P.bio) : h("p", {text: "Her story will appear here."})), h("div", {class: "links"}, socials())))));
+}
+function about(){
+  view.append(h("div", {class: "wrap"}, h("div", {class: "ph-head"}, h("div", {class: "kicker", text: "About this archive"}), h("h1", {text: "About"})),
+    h("div", {class: "art", style: "padding-top:36px;margin:0"}, h("div", {class: "body"}, rich(D.site.about || "This page is a personal magazine and archive.")))));
+}
+function notFound(){ view.append(h("div", {class: "wrap"}, h("div", {class: "art"}, h("h1", {text: "Page not found"}), h("a", {class: "btn", href: "#/", text: "Go home"})))); }
 
-  /* quotes */
-  if(quotes.length){
-    $("#qband").hidden = false;
-    let q = 0; const bq = $("#qtext"), ci = $("#qauth");
-    const showQ = () => { const x = quotes[q % quotes.length]; bq.textContent = x.text; ci.textContent = x.author ? "— " + x.author : ""; };
-    showQ();
-    if(quotes.length > 1) setInterval(() => { bq.style.opacity = 0; setTimeout(() => { q++; showQ(); bq.style.opacity = 1; }, 600); }, 7000);
-  }
+/* ---------- router ---------- */
+function route(){
+  const parts = (location.hash.replace(/^#\/?/, "") || "").split("/").filter(Boolean).map(decodeURIComponent);
+  view.textContent = ""; document.title = D.profile.name + " | Editorial Portfolio";
+  let key = "home";
+  const k = parts[0], n = +parts[1] || 1;
+  if(!k) home(1);
+  else if(k === "page") home(+parts[1] || 1);
+  else if(k === "profile"){ key = ""; document.title = "Profile | " + D.profile.name; profile(); }
+  else if(k === "about"){ key = "about"; document.title = "About | " + D.profile.name; about(); }
+  else if(k === "days"){ key = "days"; document.title = "University Days | " + D.profile.name; catView("days", n); }
+  else if(CATS.some(c => c[0] === k)){ key = k; document.title = catName(k) + " | " + D.profile.name; catView(k, n); }
+  else if(k === "read" && (parts[1] === "latest" || parts[1] === "days")){ key = parts[1] === "days" ? "days" : (D.latest.find(e => String(e.id) === parts[2]) || {}).category; read(parts[1], parts[2]); }
+  else { key = ""; notFound(); }
+  document.querySelectorAll(".nav a, .panel a.big").forEach(a => a.classList.toggle("on", a.dataset.k === String(key || "").toLowerCase()));
+  closeAll(); if(!(k === "page" && n > 0) || !$("#latest")) scrollTo(0, 0);
+  tick();
+}
+function closeAll(){ document.querySelectorAll(".ov").forEach(o => o.classList.remove("on")); document.body.style.overflow = ""; }
+function openOv(id){ closeAll(); $(id).classList.add("on"); document.body.style.overflow = "hidden"; }
 
-  /* writing */
-  if(!writing.length) empty($("#wlist"), "Poems, essays and stories will appear here.");
-  writing.forEach(w => {
-    const c = el("button", "wcard rv"); c.append(el("span", "tag", w.type || "Writing"), el("h3", "", w.title), el("p", "", w.text), el("span", "more", "Read →"));
-    c.onclick = () => {
-      const s = el("div", "sheet read"), x = el("button", "x", "✕"); x.setAttribute("aria-label", "Close"); x.onclick = closeModal;
-      s.append(x, el("span", "tag", w.type || "Writing"), el("h3", "", w.title), el("div", "rd", fmtD(w.date)), el("div", "body", w.text));
-      openModal(s);
-    };
-    $("#wlist").append(c);
-  });
+/* ---------- chrome ---------- */
+const tf = new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false});
+const df = new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Dhaka", weekday: "long", day: "numeric", month: "short", year: "numeric"});
+function tick(){ const d = new Date(); document.querySelectorAll(".clk").forEach(e => e.textContent = tf.format(d)); document.querySelectorAll(".stamp .dt").forEach(e => e.textContent = df.format(d)); }
+setInterval(tick, 1000);
 
-  /* books */
-  const PAL = [["#5a2751","#c95b7c"],["#1f3a4d","#4e8a9c"],["#6b3b1f","#c98b4a"],["#2d4a3a","#8aa28f"],["#4a2a6b","#9b6fd0"],["#7a1f3a","#e0707e"]];
-  if(!books.length) empty($("#shelf"), "Her bookshelf will appear here.");
-  books.forEach(b => {
-    const h = [...(b.title || "")].reduce((a, ch) => a + ch.charCodeAt(0), 0), p = PAL[h % PAL.length];
-    const c = el("article", "book rv"), cv = el("div", "cover"); cv.style.background = "linear-gradient(155deg," + p[0] + "," + p[1] + ")";
-    cv.append(el("small", "", "Book"), el("h3", "", b.title), el("small", "", b.author || ""));
-    const m = el("div", "meta"); m.append(el("div", "status", b.status || ""));
-    const r = Math.max(0, Math.min(5, +b.rating || 0));
-    if(r){ const s = el("div", "stars", "★".repeat(r) + "☆".repeat(5 - r)); s.setAttribute("aria-label", r + " out of 5"); m.append(s); }
-    if(b.note) m.append(el("p", "", b.note));
-    c.append(cv, m); $("#shelf").append(c);
-  });
+function chrome(){
+  const P = D.profile, S = D.site, w = (P.name || "Airin Labonno").trim().split(/\s+/);
+  $("#logoA").textContent = w[0]; $("#logoB").textContent = w.slice(1).join(" ") || ""; $("#logoB").append(h("i"));
+  $("#mtag").textContent = S.mast || "";
+  $("#nav").textContent = ""; $("#nav").append(...NAV.map(n => h("li", null, h("a", {href: n[2], "data-k": n[0], text: n[1]}))));
+  const p = $("#panelLinks"); p.textContent = ""; p.append(...NAV.map(n => h("a", {class: "big", href: n[2], "data-k": n[0], text: n[1]})), h("a", {class: "big", href: "#/profile", text: "Read Profile"}), h("div", {class: "links"}, socials()));
+  const f = $("#foot"); f.textContent = "";
+  f.append(h("div", null, h("div", {class: "logo"}, h("span", {text: w[0]}), h("span", null, w.slice(1).join(" "), h("i")))),
+    h("div", null, h("h4", {text: "Sections"}), NAV.slice(1).map(n => h("a", {href: n[2], text: n[1]}))), h("div", null, h("h4", {text: "Connect"}), h("a", {href: "#/profile", text: "Read Profile"}), socials()));
+  $("#copy").textContent = "© " + new Date().getFullYear() + " " + P.name;
+  $("#menuBtn").onclick = () => openOv("#menu"); $("#searchBtn").onclick = () => { openOv("#sov"); $("#q").value = ""; doSearch(); setTimeout(() => $("#q").focus(), 50); };
+  document.querySelectorAll(".ov").forEach(o => o.onclick = e => { if(e.target === o || e.target.classList.contains("x")) closeAll(); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape") closeAll(); });
+  $("#q").oninput = doSearch;
+}
+function doSearch(){
+  const q = $("#q").value.trim().toLowerCase(), box = $("#res"); box.textContent = "";
+  const all = D.latest.map(e => ["latest", e]).concat(D.days.map(e => ["days", e]));
+  const hit = !q ? all.slice(0, 8) : all.filter(x => ((x[1].title || "") + " " + (x[1].text || "") + " " + (x[1].category || "")).toLowerCase().includes(q));
+  if(!hit.length) return box.append(empty("Nothing found."));
+  hit.slice(0, 20).forEach(x => box.append(h("a", {href: "#/read/" + x[0] + "/" + encodeURIComponent(x[1].id)}, h("div", {class: "cat", text: x[0] === "days" ? "University Days" : catName(x[1].category)}), h("b", {text: x[1].title}))));
+}
 
-  /* contact */
-  const em = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(P.email || "") ? P.email : "";
-  const L = $("#links");
-  if(em){ const a = el("a", "btn primary", "Email me"); a.href = "mailto:" + em; L.append(a); const cp = el("button", "btn ghost", "Copy email");
-    cp.onclick = async () => { try{ await navigator.clipboard.writeText(em); cp.textContent = "Copied ✓"; }catch(e){ cp.textContent = em; } }; L.append(cp); }
-  [["Facebook", P.facebook], ["Instagram", P.instagram], ["LinkedIn", P.linkedin]].forEach(s => { const u = link(s[1]); if(u){ const a = el("a", "btn ghost", s[0] + " ↗"); a.href = u; a.target = "_blank"; a.rel = "noopener"; L.append(a); } });
-  if(!L.children.length) L.append(el("span", "empty", "Contact links coming soon."));
-  $("#foot").textContent = "© " + new Date().getFullYear() + " " + P.name;
-
-  /* nav, theme, reveal */
-  $("#burger").onclick = () => { const o = $("#nav").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : ""; };
-  $$("#nav a").forEach(a => a.onclick = () => { $("#nav").classList.remove("open"); document.body.style.overflow = ""; });
-  addEventListener("scroll", () => $("#top").classList.toggle("scrolled", scrollY > 10), { passive: true });
-  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .08 });
-  $$(".rv").forEach(e => io.observe(e));
+fetch("data.json?t=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => {
+  D = {profile: Object.assign({}, DEF.profile, d.profile), site: Object.assign({}, DEF.site, d.site), cats: d.cats || {}, feature: Object.assign({}, DEF.feature, d.feature), latest: d.latest || [], days: d.days || []};
+  chrome(); route(); addEventListener("hashchange", route);
 });
-
-function theme(t){ document.documentElement.dataset.theme = t; $("#theme").textContent = t === "dark" ? "☀" : "☾"; }
-let saved; try{ saved = localStorage.getItem("theme"); }catch(e){}
-theme(saved || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light"));
-$("#theme").onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; theme(t); try{ localStorage.setItem("theme", t); }catch(e){} };
 
 </script>
 </body>
