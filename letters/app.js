@@ -29,6 +29,44 @@ const SALT_LENGTH = 16;
 const IV_LENGTH = 12;
 const CACHE_KEY = "sealed_letters_cache_v2";
 
+// চিঠি আনলক হলে একবার বাজার সাউন্ড (ভুল পাসওয়ার্ডে বাজবে না, লুপ হবে না)
+const unlockSound = new Audio("./audio.mp3");
+unlockSound.preload = "auto";
+unlockSound.loop = false;
+
+// ক্লিক/Enter-এর মুহূর্তেই ব্রাউজারের অডিও-অনুমতি নেওয়া হয়, নইলে ডিক্রিপ্টের পর বাজতে চায় না
+function primeUnlockSound() {
+  try {
+    unlockSound.muted = true;
+    const p = unlockSound.play();
+    const reset = () => {
+      unlockSound.pause();
+      unlockSound.currentTime = 0;
+      unlockSound.muted = false;
+    };
+    if (p && p.then) p.then(reset).catch(() => { unlockSound.muted = false; });
+    else reset();
+  } catch (_) {
+    unlockSound.muted = false;
+  }
+}
+
+function playUnlockSound() {
+  try {
+    unlockSound.currentTime = 0;
+    unlockSound.muted = false;
+    const p = unlockSound.play();
+    if (p && p.catch) p.catch(() => {});
+  } catch (_) {}
+}
+
+function stopUnlockSound() {
+  try {
+    unlockSound.pause();
+    unlockSound.currentTime = 0;
+  } catch (_) {}
+}
+
 const bundleCache = new Map();
 let availableLetterFiles = new Map([["01", "01.enc"]]);
 
@@ -69,6 +107,7 @@ function clearDecryptedMedia() {
 }
 
 function closeEnvelopeView(clearPassphrase = false) {
+  stopUnlockSound();
   clearDecryptedMedia();
   if (letterTitleEl) letterTitleEl.textContent = "চিঠি";
   if (letterBodyEl) letterBodyEl.textContent = "";
@@ -383,6 +422,7 @@ async function handleUnlock() {
     return;
   }
 
+  primeUnlockSound();
   unlockBtn.disabled = true;
   statusMsg.textContent = "খামের সিল খোলা হচ্ছে...";
 
@@ -392,6 +432,7 @@ async function handleUnlock() {
 
     statusMsg.textContent = "";
     openInsideEnvelope(decryptedPayload);
+    playUnlockSound();
   } catch (err) {
     closeEnvelopeView(false);
     const errName = err && err.name ? err.name : "Error";
@@ -441,6 +482,8 @@ if (letterAudio) {
   letterAudio.controlsList = "nodownload noplaybackrate";
   letterAudio.disablePictureInPicture = true;
   letterAudio.addEventListener("contextmenu", (e) => e.preventDefault());
+  // চিঠির নিজের ভয়েস চালালে আনলক সাউন্ড থেমে যাবে
+  letterAudio.addEventListener("play", stopUnlockSound);
 }
 
 if (photoFrame) {
