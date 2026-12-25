@@ -63,7 +63,7 @@ const $ = s => document.querySelector(s);
 const el = (t, c, x) => { const e = document.createElement(t); if(c) e.className = c; if(x != null && x !== "") e.textContent = x; return e; };
 function say(t, bad){ const m = $("#msg"); m.textContent = t; m.className = "show" + (bad ? " bad" : ""); clearTimeout(say.t); say.t = setTimeout(() => m.className = "", bad ? 10000 : 4500); }
 const today = () => new Date().toISOString().slice(0, 10);
-const blank = () => ({profile: {}, site: {}, cats: {}, feature: {}, latest: [], days: []});
+const blank = () => ({sections: {}, profile: {}, site: {}, cats: {}, feature: {}, latest: [], days: []});
 let DATA = blank(), editing = null;
 
 /* ---------- GitHub ---------- */
@@ -112,7 +112,7 @@ const OBJ = {
       {n: "heroTitle", l: "Big title", t: "textarea", rows: 2, hint: "Each line is shown on its own line"}, {n: "heroDeck", l: "Sentence under the title", t: "textarea", rows: 3},
       {n: "heroTag", l: "Vertical tag over the photo"}, {n: "heroBtn", l: "Button text"}, {n: "grey", l: "Show the main photo in black and white (leave unticked to keep colours)", t: "checkbox"},
       {n: "about", l: "About this website (the About page)", t: "textarea", rows: 14, hint: "Empty line = new paragraph. ## = heading."}]},
-  cats: {tab: "Sections", title: "Short introduction for each section",
+  cats: {tab: "Quick intros", title: "Quick one-line intros (the Section pages tab is better)",
     fields: [["recitation", "Recitation"], ["debate", "Debate"], ["policy", "Policy"], ["literature", "Literature"], ["leadership", "Leadership"], ["days", "University Days"]].map(a => ({n: a[0], l: a[1], t: "textarea", rows: 3}))},
   feature: {tab: "Big band", title: "Big featured band (bottom of the front page)", img: {field: "image", prefix: "feature", max: 1400, label: "Picture"},
     fields: [{n: "kicker", l: "Small label"}, {n: "title", l: "Headline"}, {n: "deck", l: "Sentence", t: "textarea", rows: 3}, {n: "btn", l: "Button text"},
@@ -126,6 +126,7 @@ const GROUPS = {
 };
 const tabs = Object.keys(OBJ).map(k => [k, OBJ[k].tab]);
 tabs.splice(0, 0, ["latest", "New story"], ["days", "My Days"]);
+tabs.splice(2, 0, ["sec", "Section pages"]);
 tabs.push(["manage", "Edit / Remove"]);
 
 function field(pre, f){
@@ -149,7 +150,7 @@ function build(){
     const g = GROUPS[key], c = panel(key, g.add), f = el("form"); f.id = "f-" + key;
     c.append(el("div", "edit", "")); c.lastChild.hidden = true;
     g.fields.forEach(fd => f.append(field(key, fd)));
-    const l = el("label", "", "Pictures"); l.append(el("span", "hint", "  optional, you can choose several. They show inside the story, not in the list."));
+    const l = el("label", "", "Pictures"); l.append(el("span", "hint", "  optional, choose several (event photos, etc.). The first one shows on the section page card; all show inside the story."));
     const fi = el("input"); fi.type = "file"; fi.accept = "image/*"; fi.multiple = true; fi.id = key + "_img";
     const cl = el("label"); cl.style.fontWeight = "400"; const ci = el("input"); ci.type = "checkbox"; ci.id = key + "_clear"; cl.append(ci, "Remove the pictures this item already has"); cl.hidden = true; cl.id = key + "_clearw";
     const b = el("button", "btn", "Save"), x = el("button", "btn alt", "Cancel"); x.type = "button"; x.hidden = true; x.style.marginLeft = "8px"; x.onclick = () => stop(key);
@@ -177,8 +178,43 @@ function build(){
       await change(d => { d[key] = Object.assign({}, d[key], v); }); if(fi) fi.value = "";
     }); };
   });
+  buildSec();
   const mc = panel("manage", "Edit or remove"); const box = el("div"); box.id = "list"; mc.append(box);
   const dl = el("datalist"); dl.id = "cats"; document.body.append(dl);
+}
+const SECS = [["debate", "Debate"], ["recitation", "Recitation"], ["policy", "Policy"], ["literature", "Literature"], ["leadership", "Leadership"], ["days", "University Days"]];
+function buildSec(){
+  const c = panel("sec", "Section pages (Debate, Policy, Literature…)"), f = el("form");
+  c.append(el("p", "lead", "Each section has its own page. Write about it here, add a cover photo and a photo gallery. Stories you add under “New story” with the same section also appear on that page, with their photos."));
+  const sl = el("label", "", "Which section?"); const sel = el("select"); sel.id = "sec_key"; SECS.forEach(s => sel.add(new Option(s[1], s[0])));
+  const mk = (id, lab, ta, rows, hint) => { const l = el("label", "", lab); if(hint) l.append(el("span", "hint", "  " + hint)); const i = el(ta ? "textarea" : "input"); i.id = id; if(rows) i.rows = rows; return [l, i]; };
+  const fl = (id, lab, hint, multi) => { const l = el("label", "", lab); if(hint) l.append(el("span", "hint", "  " + hint)); const i = el("input"); i.type = "file"; i.accept = "image/*"; i.multiple = !!multi; i.id = id; return [l, i]; };
+  const gl = el("div"); gl.id = "sec_gal";
+  f.append(sl, sel, ...mk("sec_intro", "Short introduction", 1, 3, "shows under the page title"), ...mk("sec_details", "Full details", 1, 12, "Anyone can read this. Empty line = new paragraph. ## = heading."),
+    ...fl("sec_cover", "Cover photo", "optional; replaces the old one"), ...fl("sec_gfiles", "Add gallery photos", "you can choose several", 1),
+    ...mk("sec_caps", "Photo captions", 1, 3, "one line per new photo, in the same order. Optional."), el("label", "", "Photos already in the gallery"), gl);
+  const b = el("button", "btn", "Save this section"); f.append(b); c.append(f);
+  sel.onchange = fillSec; fillSec();
+  f.onsubmit = e => { e.preventDefault(); work(b, async () => {
+    const key = sel.value, old = (DATA.sections || {})[key] || {}, v = {intro: $("#sec_intro").value.trim(), details: $("#sec_details").value.trim(), cover: old.cover || "", gallery: (old.gallery || []).slice()};
+    const cv = $("#sec_cover").files[0]; if(cv){ v.cover = "sections/" + key + "-cover-" + Date.now().toString(36) + ".jpg"; await put(v.cover, await shrink(cv, 1600)); }
+    const gf = Array.from($("#sec_gfiles").files).slice(0, 12), caps = $("#sec_caps").value.split(/\r?\n/);
+    for(let n = 0; n < gf.length; n++){ const p = "sections/" + key + "-" + Date.now().toString(36) + "-" + n + ".jpg"; await put(p, await shrink(gf[n], 1600)); v.gallery.push({src: p, cap: (caps[n] || "").trim()}); }
+    await change(d => { d.sections = d.sections || {}; d.sections[key] = v; });
+    $("#sec_cover").value = ""; $("#sec_gfiles").value = ""; $("#sec_caps").value = ""; fillSec();
+  }); };
+}
+function fillSec(){
+  const key = $("#sec_key").value, s = (DATA.sections || {})[key] || {};
+  $("#sec_intro").value = s.intro || (DATA.cats || {})[key] || ""; $("#sec_details").value = s.details || "";
+  const box = $("#sec_gal"); box.textContent = "";
+  (s.gallery || []).forEach((g, i) => {
+    const r = el("div", "row"), t = el("div"); t.append(el("b", "", g.cap || "(no caption)"), el("small", "", g.src));
+    const d = el("div"), x = el("button", "mini del", "Remove"); x.type = "button";
+    x.onclick = async () => { if(!confirm("Remove this photo from the page?")) return; try{ say("Removing…"); await change(dd => { const ss = dd.sections && dd.sections[key]; if(ss) ss.gallery = (ss.gallery || []).filter(z => z.src !== g.src); }); fillSec(); say("Removed ✓"); }catch(err){ say(err.message, 1); } };
+    d.append(x); r.append(t, d); box.append(r);
+  });
+  if(!(s.gallery || []).length) box.append(el("small", "hint", "No photos yet."));
 }
 function resetForm(key){ const f = $("#f-" + key); f.reset(); GROUPS[key].fields.forEach(fd => { if(fd.t === "date") $("#" + key + "_" + fd.n).value = today(); }); $("#" + key + "_clearw").hidden = true; }
 function stop(key){ editing = null; resetForm(key); const c = $("#p-" + key); c.firstChild.textContent = GROUPS[key].add; c.children[1].hidden = true; $("#f-" + key + " .btn.alt").hidden = true; }
@@ -221,7 +257,7 @@ $("#connect").onclick = async () => {
   try{
     const f = await api("data.json");
     DATA = Object.assign(blank(), f ? JSON.parse(fromB64(f.content)) : {}); remember();
-    build(); Object.keys(GROUPS).forEach(resetForm); fillForms(); renderManage();
+    build(); Object.keys(GROUPS).forEach(resetForm); fillForms(); renderManage(); fillSec();
     $("#login").hidden = true; $("#app").hidden = false; $("#who").textContent = $("#owner").value.trim() + " / " + $("#repo").value.trim(); show("latest"); say("Connected ✓");
   }catch(e){ say(e.message, 1); }
   b.disabled = false;
