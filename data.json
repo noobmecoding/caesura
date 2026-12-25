@@ -1,4 +1,5 @@
 {
+  "sections": {},
   "profile": {
     "name": "Airin Labonno",
     "role": "Reciter, debater and student leader. BA in English Language & Literature, Begum Rokeya University, Rangpur.",
@@ -35,10 +36,48 @@
     "image": ""
   },
   "latest": [
-    {"id": "1", "title": "Recitation Editor at রণন (Ronon)", "category": "Recitation", "date": "2024-12-07", "text": "Role started in December 2024.\n\n(Airin: replace this with your own story.)", "images": []},
-    {"id": "2", "title": "Organising Secretary, BRUDA", "category": "Debate", "date": "2026-07-03", "text": "Organising Secretary of the Begum Rokeya University Debate Association since July 2026.\n\n(Airin: replace this with your own story.)", "images": []},
-    {"id": "3", "title": "Volunteer Coordinator, Youth for Policy", "category": "Policy", "date": "2026-01-20", "text": "Volunteer Coordinator at Youth for Policy since January 2026.\n\n(Airin: replace this with your own story.)", "images": []},
-    {"id": "4", "title": "President, CareerVerse", "category": "Leadership", "date": "2026-11-01", "text": "President of CareerVerse since November 2026.\n\n(Airin: replace this with your own story.)", "images": []}
+    {
+      "id": "1798193565034",
+      "title": "আমার এলাকা, আমার দাবি",
+      "category": "Policy",
+      "date": "2026-12-14",
+      "text": "এআইয়ের ভাষা যদি শিক্ষার্থীর নিজের ভাষা না হয়, তাহলে প্রযুক্তির এই সুযোগ সবার কাছে সমানভাবে পৌঁছাবে কীভাবে?\n\nএই ভাবনা থেকেই ‘আমার এলাকা, আমার দাবি’ ক্যাম্পেইনের দাবি ২: গ্রামে-শহরে সবার জন্য শিক্ষায় নিজের ভাষায় সাশ্রয়ী এআই ব্যবহারের সুযোগ তুলে ধরে Youth for Policy (YfP) রংপুর কমিটি বেগম রোকেয়া বিশ্ববিদ্যালয় ক্যাম্পাসে একটি প্রীতি বিতর্কের আয়োজন করে।\n\nবিতর্কে ১৬ জন অংশগ্রহণকারীর উপস্থিতিতে ৬ জন বিতার্কিক শিক্ষায় এআইয়ের সহজলভ্যতা, সাশ্রয়ী ব্যবহার, ভাষাগত সীমাবদ্ধতা এবং প্রযুক্তির সম্ভাব্য নেতিবাচক প্রভাব নিয়ে যুক্তি ও মতামত তুলে ধরেন।\n\nপ্রযুক্তির সুবিধা হোক সবার, নিজের ভাষায় শেখার সুযোগ হোক সমান।\n\n#আমারএলাকাআমারদাবি #YouthManifesto2026 #YouthforPolicy #IID #AIForAll #InclusiveEducation #DigitalInclusion",
+      "images": [
+        "stories/1798193565034-0-my2u0qr1.jpg"
+      ]
+    },
+    {
+      "id": "1",
+      "title": "Recitation Editor at রণন (Ronon)",
+      "category": "Recitation",
+      "date": "2024-12-07",
+      "text": "Role started in December 2024.\n\n(Airin: replace this with your own story.)",
+      "images": []
+    },
+    {
+      "id": "2",
+      "title": "Organising Secretary, BRUDA",
+      "category": "Debate",
+      "date": "2026-07-03",
+      "text": "Organising Secretary of the Begum Rokeya University Debate Association since July 2026.\n\n(Airin: replace this with your own story.)",
+      "images": []
+    },
+    {
+      "id": "3",
+      "title": "Volunteer Coordinator, Youth for Policy",
+      "category": "Policy",
+      "date": "2026-01-20",
+      "text": "Volunteer Coordinator at Youth for Policy since January 2026.\n\n(Airin: replace this with your own story.)",
+      "images": []
+    },
+    {
+      "id": "4",
+      "title": "President, CareerVerse",
+      "category": "Leadership",
+      "date": "2026-11-01",
+      "text": "President of CareerVerse since November 2026.\n\n(Airin: replace this with your own story.)",
+      "images": []
+    }
   ],
   "days": []
 }
