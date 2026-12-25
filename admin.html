@@ -110,7 +110,7 @@ const OBJ = {
   site: {tab: "Front page", title: "Front page and About page",
     fields: [{n: "mast", l: "Small text next to the logo", t: "textarea", rows: 3, hint: "One short line per row"}, {n: "heroLabel", l: "Small label above the big title"},
       {n: "heroTitle", l: "Big title", t: "textarea", rows: 2, hint: "Each line is shown on its own line"}, {n: "heroDeck", l: "Sentence under the title", t: "textarea", rows: 3},
-      {n: "heroTag", l: "Vertical tag over the photo"}, {n: "heroBtn", l: "Button text"}, {n: "bw", l: "Show the main photo in black and white", t: "checkbox"},
+      {n: "heroTag", l: "Vertical tag over the photo"}, {n: "heroBtn", l: "Button text"}, {n: "grey", l: "Show the main photo in black and white (leave unticked to keep colours)", t: "checkbox"},
       {n: "about", l: "About this website (the About page)", t: "textarea", rows: 14, hint: "Empty line = new paragraph. ## = heading."}]},
   cats: {tab: "Sections", title: "Short introduction for each section",
     fields: [["recitation", "Recitation"], ["debate", "Debate"], ["policy", "Policy"], ["literature", "Literature"], ["leadership", "Leadership"], ["days", "University Days"]].map(a => ({n: a[0], l: a[1], t: "textarea", rows: 3}))},
@@ -214,7 +214,7 @@ function renderManage(){
   const cats = [...new Set(DATA.days.map(g => g.category).filter(Boolean))], dl = $("#cats"); dl.textContent = ""; cats.forEach(c => dl.append(new Option(c)));
 }
 function fillForms(){
-  Object.keys(OBJ).forEach(key => OBJ[key].fields.forEach(fd => { const i = $("#" + key + "_" + fd.n), v = (DATA[key] || {})[fd.n]; if(fd.t === "checkbox") i.checked = v !== false; else i.value = v == null ? "" : v; }));
+  Object.keys(OBJ).forEach(key => OBJ[key].fields.forEach(fd => { const i = $("#" + key + "_" + fd.n), v = (DATA[key] || {})[fd.n]; if(fd.t === "checkbox") i.checked = v === true; else i.value = v == null ? "" : v; }));
 }
 $("#connect").onclick = async () => {
   const b = $("#connect"); b.disabled = true;
