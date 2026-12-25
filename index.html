@@ -137,6 +137,14 @@ footer{border-top:1px solid var(--ink);margin-top:20px;padding:44px 0 56px}
 .res .cat{margin:0 0 3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+.secd{display:grid;gap:28px;margin-top:36px}
+@media(min-width:900px){.secd.has{grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}}
+.secimg img{width:100%;height:auto;max-height:560px;object-fit:cover}
+.gal{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(min-width:900px){.gal{grid-template-columns:repeat(4,1fr)}}
+.gi{display:block;background:#1b1b1b}.gi img{width:100%;aspect-ratio:1;object-fit:cover;transition:opacity .2s}.gi:hover img{opacity:.85}
+.gi span{display:block;background:var(--bg);color:var(--ink);padding:9px 2px 0;font-size:.86rem;font-family:var(--serif);line-height:1.3}
+
 </style>
 </head>
 <body>
@@ -176,7 +184,7 @@ const DEF = {
   site: {mast: "A personal magazine of\nwords, voices and\nuniversity days", heroLabel: "Featured", heroTitle: "Airin\nLabonno", heroDeck: "", heroTag: "Words & voices", heroBtn: "Read Profile", grey: false, about: ""},
   cats: {}, feature: {kicker: "University Days", title: "", deck: "", btn: "Read more", view: "days", image: ""}
 };
-let D = {profile: DEF.profile, site: DEF.site, cats: {}, feature: DEF.feature, latest: [], days: []};
+let D = {sections: {}, profile: DEF.profile, site: DEF.site, cats: {}, feature: DEF.feature, latest: [], days: []};
 const view = $("#view");
 const byDate = a => a.slice().sort((x, y) => (y.date || "").localeCompare(x.date || "") || String(y.id).localeCompare(String(x.id)));
 const imgs = e => (e.images || []).map(safePath).filter(Boolean);
@@ -185,9 +193,9 @@ const empty = t => h("div", {class: "empty", text: t});
 
 /* ---------- pieces ---------- */
 function secHead(title, href, label){ return h("div", {class: "sh"}, h("span", {text: title}), h("i"), href && h("a", {href, text: label})); }
-function dayCard(e){
+function dayCard(e, col){
   const im = imgs(e)[0];
-  return h("a", {class: "card", href: "#/read/days/" + encodeURIComponent(e.id)},
+  return h("a", {class: "card", href: "#/read/" + (col || "days") + "/" + encodeURIComponent(e.id)},
     h("div", {class: "im" + (im ? "" : " ph")}, im ? h("img", {src: im, alt: e.title, loading: "lazy"}) : (e.title || "A")[0]),
     h("div", {class: "cat", text: e.category || "University days"}), h("h3", {text: e.title}), h("p", {text: (e.text || "").replace(/^## .*$/gm, "").trim()}));
 }
@@ -245,7 +253,7 @@ function home(page){
     h("div", {class: "wrap"},
       h("section", {class: "block"}, h("div", {class: "duo"},
         h("div", null, secHead("My Days", "#/days", "View all →"),
-          days.length ? h("div", {class: "cards"}, days.map(dayCard)) : empty("Moments from university days will appear here.")),
+          days.length ? h("div", {class: "cards"}, days.map(e => dayCard(e))) : empty("Moments from university days will appear here.")),
         h("div", {id: "latest"}, secHead("The Latest"), L.length ? [list(L.slice((page - 1) * per, page * per), (page - 1) * per), pager("#/page", page, pages)] : empty("New stories will appear here.")))),
       (F.title || fi) && h("section", {class: "block", style: "padding-top:10px"}, secHead(F.kicker || "Featured", fv, "Explore →"),
         h("div", {class: "band"}, h("div", {class: "im" + (fi ? "" : " ph")}, fi && h("img", {src: fi, alt: F.title, loading: "lazy"})),
@@ -253,16 +261,18 @@ function home(page){
   if(page > 1) setTimeout(() => $("#latest").scrollIntoView(), 0);
 }
 function catView(key, page){
-  const name = key === "days" ? "University Days" : catName(key);
-  const blurb = key === "days" ? (D.cats.days || "Photo stories and memories from life on campus.") : (D.cats[key] || "");
+  const name = key === "days" ? "University Days" : catName(key), sec = (D.sections || {})[key] || {};
+  const blurb = sec.intro || D.cats[key] || (key === "days" ? "Photo stories and memories from life on campus." : "");
+  const cover = safePath(sec.cover), gal = (sec.gallery || []).map(g => ({src: safePath(g.src), cap: g.cap || ""})).filter(g => g.src);
   const head = h("div", {class: "wrap"}, h("div", {class: "ph-head"}, h("div", {class: "kicker", text: "Section"}), h("h1", {text: name}), blurb && h("p", {text: blurb})));
-  if(key === "days"){
-    const L = byDate(D.days), per = 6, pages = Math.max(1, Math.ceil(L.length / per)); page = Math.min(Math.max(1, page), pages);
-    view.append(head, h("div", {class: "wrap"}, L.length ? [h("div", {class: "grid3"}, L.slice((page - 1) * per, page * per).map(dayCard)), pager("#/days", page, pages), h("div", {style: "height:50px"})] : h("div", {style: "margin:36px 0 60px"}, empty("No stories here yet."))));
-    return;
-  }
-  const L = byDate(D.latest.filter(e => (e.category || "").toLowerCase() === key)), per = 4, pages = Math.max(1, Math.ceil(L.length / per)); page = Math.min(Math.max(1, page), pages);
-  view.append(head, h("div", {class: "wrap"}, h("div", {class: "list-wide"}, L.length ? [list(L.slice((page - 1) * per, page * per), (page - 1) * per), pager("#/" + key, page, pages)] : empty("No stories in " + name + " yet."))));
+  const parts = [head];
+  if(cover || sec.details) parts.push(h("div", {class: "wrap"}, h("div", {class: "secd" + (cover ? " has" : "")}, cover && h("div", {class: "secimg"}, h("img", {src: cover, alt: name})), sec.details && h("div", {class: "body"}, rich(sec.details)))));
+  if(gal.length) parts.push(h("div", {class: "wrap"}, h("div", {style: "margin-top:40px"}, secHead("Photos")), h("div", {class: "gal"}, gal.map(g => h("a", {class: "gi", href: g.src, target: "_blank", rel: "noopener"}, h("img", {src: g.src, alt: g.cap || name, loading: "lazy"}), g.cap && h("span", {text: g.cap}))))));
+  const col = key === "days" ? "days" : "latest";
+  const L = byDate(key === "days" ? D.days : D.latest.filter(e => (e.category || "").toLowerCase() === key)), per = 6, pages = Math.max(1, Math.ceil(L.length / per)); page = Math.min(Math.max(1, page), pages);
+  parts.push(h("div", {class: "wrap"}, h("div", {style: "margin-top:44px"}, secHead(key === "days" ? "Stories" : "Stories & events")),
+    L.length ? [h("div", {class: "grid3", style: "margin-top:8px"}, L.slice((page - 1) * per, page * per).map(e => dayCard(e, col))), pager("#/" + key, page, pages)] : h("div", {style: "margin-bottom:20px"}, empty("No stories in " + name + " yet.")), h("div", {style: "height:50px"})));
+  view.append(...parts);
 }
 function read(col, id){
   const L = byDate(D[col] || []), i = L.findIndex(e => String(e.id) === id), e = L[i];
@@ -341,7 +351,7 @@ function doSearch(){
 }
 
 fetch("data.json?t=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => {
-  D = {profile: Object.assign({}, DEF.profile, d.profile), site: Object.assign({}, DEF.site, d.site), cats: d.cats || {}, feature: Object.assign({}, DEF.feature, d.feature), latest: d.latest || [], days: d.days || []};
+  D = {sections: d.sections || {}, profile: Object.assign({}, DEF.profile, d.profile), site: Object.assign({}, DEF.site, d.site), cats: d.cats || {}, feature: Object.assign({}, DEF.feature, d.feature), latest: d.latest || [], days: d.days || []};
   chrome(); route(); addEventListener("hashchange", route);
 });
 
